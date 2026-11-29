@@ -208,7 +208,7 @@ a { color: var(--role2); }
 
 /* ---------- Banners ---------- */
 .banner { background: var(--soft); border: 1px solid var(--soft-line); color: var(--soft-ink); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; font-size: .95rem; }
-.ios-tip-wrap { padding-top: 16px; }
+.ios-tip-wrap { padding-bottom: 20px; }
 .ios-tip { display: flex; align-items: center; gap: 12px; margin-bottom: 0; }
 .ios-tip .btn { flex: none; }
 
