@@ -2,47 +2,63 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>School Talk – engelska för skolan</title>
   <meta name="description" content="Träna engelska som används i skolan: dialoger, rollspel, fraser, övningar och ord, med brittisk uppläsning.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="icon-180.png?v=2">
+  <link rel="apple-touch-icon" href="icon-180.png?v=3">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="School Talk">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#1f2f4f">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f3f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#/">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h36a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H31l-11 9v-9h-6a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="#e8b84a"/><circle cx="23" cy="29" r="3" fill="#1f2f4f"/><circle cx="32" cy="29" r="3" fill="#1f2f4f"/><circle cx="41" cy="29" r="3" fill="#c4673f"/></svg>
+      <a class="brand" href="#/" aria-label="School Talk, startsida">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d4a3a"/><path d="M14 16h36a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H31l-11 9v-9h-6a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5z" fill="#e8b84a"/><circle cx="23" cy="30" r="3" fill="#1f2f4f"/><circle cx="32" cy="30" r="3" fill="#1f8a5b"/><circle cx="41" cy="30" r="3" fill="#c4673f"/></svg>
         <span>School Talk</span>
       </a>
-      <nav class="main-nav" aria-label="Huvudmeny">
-        <a href="#/dialoger" data-nav="dialoger">Dialoger</a>
-        <a href="#/rollspel" data-nav="rollspel">Rollspel</a>
-        <a href="#/fraser" data-nav="fraser">Fraser</a>
+      <nav class="main-nav top-nav" aria-label="Huvudmeny">
+        <a href="#/" data-nav="teman">Teman</a>
         <a href="#/trana" data-nav="trana">Träna</a>
         <a href="#/ord" data-nav="ord">Ord</a>
         <a href="#/grammatik" data-nav="grammatik">Grammatik</a>
       </nav>
-    </div>
-    <div class="toolbar">
-      <div class="wrap toolbar-inner">
-        <label class="switch"><input type="checkbox" id="opt-slow"><span class="slider"></span><span class="switch-label">🐢 Långsamt</span></label>
-        <label class="switch"><input type="checkbox" id="opt-sv" checked><span class="slider"></span><span class="switch-label">Svensk<span class="long-label"> översättning</span></span></label>
-        <button class="voice-btn" id="voice-btn" type="button" aria-expanded="false">Röst</button>
+      <div class="header-tools">
+        <button class="pill-toggle" id="quick-slow" type="button" aria-pressed="false" title="Långsam uppläsning">🐢<span class="pill-label"> Långsamt</span></button>
+        <button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" title="Inställningar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="sr-only">Inställningar</span>
+        </button>
       </div>
-      <div class="voice-panel wrap" id="voice-panel" hidden>
-        <label for="voice-select">Välj brittisk röst</label>
+    </div>
+  </header>
+
+  <div class="sheet-backdrop" id="settings-backdrop" hidden></div>
+  <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="settings-title">Inställningar</h2>
+      <button class="btn ghost small" id="settings-close" type="button">Klar</button>
+    </div>
+    <div class="setting-list">
+      <label class="setting">
+        <span><strong>🐢 Långsam uppläsning</strong><small>All uppläsning går lugnare.</small></span>
+        <span class="switch"><input type="checkbox" id="opt-slow"><span class="slider"></span></span>
+      </label>
+      <label class="setting">
+        <span><strong>Svensk översättning</strong><small>Stäng av för att utmana dig. Tryck på en suddig rad för att se just den.</small></span>
+        <span class="switch"><input type="checkbox" id="opt-sv" checked><span class="slider"></span></span>
+      </label>
+      <div class="setting setting-voice">
+        <label for="voice-select"><strong>Röst</strong><small>Välj en brittisk röst.</small></label>
         <div class="voice-row">
           <select id="voice-select"></select>
           <button class="btn small" id="voice-test" type="button">Testa</button>
@@ -50,7 +66,7 @@
         <p class="voice-note" id="voice-note"></p>
       </div>
     </div>
-  </header>
+  </section>
 
   <div class="wrap ios-tip-wrap" id="ios-tip" hidden>
     <div class="banner ios-tip">
@@ -64,6 +80,13 @@
   <footer class="site-footer">
     <div class="wrap">School Talk · Engelska för klassrummet, mattelektionen och lärarrummet. Uppläsningen sker med webbläsarens egna röster.</div>
   </footer>
+
+  <nav class="tab-bar" aria-label="Huvudmeny">
+    <a href="#/" data-nav="teman"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Teman</a>
+    <a href="#/trana" data-nav="trana"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg></span>Träna</a>
+    <a href="#/ord" data-nav="ord"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Ord</a>
+    <a href="#/grammatik" data-nav="grammatik"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 0-4 0H4v-6a2 2 0 1 0 0-4V4h5z"/></svg></span>Grammatik</a>
+  </nav>
 
   <script src="js/data.js"></script>
   <script src="js/grammar.js"></script>

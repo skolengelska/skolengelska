@@ -136,13 +136,6 @@
     window.addEventListener("pageshow", reset);
   }
 
-  /* Mobil: rubrikraden glider undan men reglagen (Långsamt, Svensk) stannar kvar överst */
-  const header = document.querySelector(".site-header"), toolbarEl = document.querySelector(".toolbar");
-  const setHeaderOffset = () => document.documentElement.style.setProperty("--hdr-offset", (header.offsetHeight - toolbarEl.offsetHeight) + "px");
-  setHeaderOffset();
-  window.addEventListener("resize", setHeaderOffset);
-  new ResizeObserver(setHeaderOffset).observe(toolbarEl);
-
   /* ---------- Inställningar ---------- */
   const Settings = {
     slow: store.get("slow", false),
@@ -154,7 +147,11 @@
   optSv.checked = Settings.sv;
   const applySv = () => document.body.classList.toggle("hide-sv", !Settings.sv);
   applySv();
-  optSlow.addEventListener("change", () => { Settings.slow = optSlow.checked; store.set("slow", Settings.slow); });
+  const quickSlow = $("#quick-slow");
+  const syncSlow = () => { optSlow.checked = Settings.slow; quickSlow.setAttribute("aria-pressed", String(Settings.slow)); };
+  syncSlow();
+  optSlow.addEventListener("change", () => { Settings.slow = optSlow.checked; store.set("slow", Settings.slow); syncSlow(); });
+  quickSlow.addEventListener("click", () => { Settings.slow = !Settings.slow; store.set("slow", Settings.slow); syncSlow(); });
   optSv.addEventListener("change", () => {
     Settings.sv = optSv.checked; store.set("sv", Settings.sv);
     document.querySelectorAll(".sv.revealed").forEach((el) => el.classList.remove("revealed"));
@@ -166,12 +163,20 @@
     if (sv && document.body.classList.contains("hide-sv")) sv.classList.toggle("revealed");
   });
 
-  const voiceBtn = $("#voice-btn"), voicePanel = $("#voice-panel"), voiceSelect = $("#voice-select"), voiceNote = $("#voice-note");
-  voiceBtn.addEventListener("click", () => {
-    const open = voicePanel.hidden;
-    voicePanel.hidden = !open;
-    voiceBtn.setAttribute("aria-expanded", String(open));
-  });
+  /* Inställningsarket */
+  const settingsBtn = $("#settings-btn"), sheet = $("#settings"), backdrop = $("#settings-backdrop");
+  const openSettings = (open) => {
+    sheet.hidden = !open; backdrop.hidden = !open;
+    settingsBtn.setAttribute("aria-expanded", String(open));
+    if (open) $("#settings-close").focus(); else settingsBtn.focus({ preventScroll: true });
+  };
+  settingsBtn.addEventListener("click", () => openSettings(sheet.hidden));
+  $("#settings-close").addEventListener("click", () => openSettings(false));
+  backdrop.addEventListener("click", () => openSettings(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) openSettings(false); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-settings]")) openSettings(true); });
+
+  const voiceSelect = $("#voice-select"), voiceNote = $("#voice-note");
   voiceSelect.addEventListener("change", () => {
     Speech.voice = Speech.voices.find((v) => v.name === voiceSelect.value) || Speech.voice;
     store.set("voice", Speech.voice && Speech.voice.name);
@@ -216,60 +221,68 @@
   const svSpan = (text) => `<span class="sv" lang="sv">${esc(text)}</span>`;
   const enSpan = (text) => `<span class="en" lang="en">${esc(text)}</span>`;
 
-  const themeChips = (base, current, extra = "") =>
-    `<div class="chips">${THEMES.map((t) => `<a class="chip${t.id === current ? " active" : ""}" href="#/${base}/${t.id}">${t.icon} ${esc(t.sv)}</a>`).join("")}${extra}</div>`;
 
-  const voiceBanner = () => `<div class="banner" id="voice-banner"${Speech.hasGB !== false ? " hidden" : ""}>Ingen brittisk röst hittades i den här webbläsaren. Uppläsningen fungerar ändå, men med en annan engelsk röst. Klicka på <strong>Röst</strong> uppe till höger för tips.</div>`;
+  const voiceBanner = () => `<div class="banner" id="voice-banner"${Speech.hasGB !== false ? " hidden" : ""}>Ingen brittisk röst hittades i den här webbläsaren. Uppläsningen fungerar ändå, men med en annan engelsk röst. <button class="btn ghost small" type="button" data-open-settings>Välj röst</button></div>`;
+
+  /* ---------- Teman och navigering ---------- */
+  const ADULT_THEMES = ["foraldrar", "utvecklingssamtal", "kollegor", "smaprat"];
+  const TABS = [
+    { id: "dialoger", label: "Dialoger", n: (t) => t.dialogues.length },
+    { id: "rollspel", label: "Rollspel" },
+    { id: "fraser", label: "Fraser", n: (t) => t.phrases.length },
+    { id: "trana", label: "Träna" }
+  ];
+  const themeHref = (t, tab, ...rest) => `#/tema/${t.id}/${[tab, ...rest].join("/")}`;
+  const themeHead = (t, tab) => `
+    <div class="theme-head">
+      <a class="back" href="#/">‹ Alla teman</a>
+      <div class="theme-title"><span class="t-emoji" aria-hidden="true">${t.icon}</span><div><h1>${esc(t.sv)}</h1><p lang="en">${esc(t.en)}</p></div></div>
+      <nav class="segmented" aria-label="Delar av temat">
+        ${TABS.map((x) => `<a class="seg${x.id === tab ? " active" : ""}" href="${themeHref(t, x.id)}"${x.id === tab ? ' aria-current="page"' : ""}>${x.label}${x.n ? `<span class="seg-n">${x.n(t)}</span>` : ""}</a>`).join("")}
+      </nav>
+    </div>`;
+  const pageHead = (title, lead) => `<div class="page-head"><h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
+  const remember = (hash, emoji, title, sub) => store.set("last", { hash, emoji, title, sub });
 
   /* ---------- Sidor ---------- */
   function pageHome() {
+    const last = store.get("last", null);
+    const row = (t) => `<a class="theme-row" href="${themeHref(t, "dialoger")}"><span class="t-emoji" aria-hidden="true">${t.icon}</span><span class="t-txt"><strong>${esc(t.sv)}</strong><span class="t-en" lang="en">${esc(t.en)}</span><span class="t-meta">${t.dialogues.length} dialoger · ${t.phrases.length} fraser</span></span><span class="chev" aria-hidden="true">›</span></a>`;
+    const kids = THEMES.filter((t) => !ADULT_THEMES.includes(t.id)), adults = THEMES.filter((t) => ADULT_THEMES.includes(t.id));
     app.innerHTML = `
-      <section class="hero">
-        <h1>School Talk</h1>
-        <p>Träna engelskan du behöver i skolan: i klassrummet, på mattelektionen, med föräldrar och med kollegor. Lyssna, säg efter och våga prata.</p>
+      <section class="hello">
+        <h1>Vad vill du öva idag?</h1>
+        <p>Engelskan du behöver i skolan: i klassrummet, på mattelektionen, med föräldrar och med kollegor. Lyssna, säg efter och våga prata.</p>
       </section>
-      <div class="grid sections">
-        <a class="tile" href="#/dialoger"><span class="t-icon">🎧</span><strong>Dialoger</strong><span class="small">Lyssna på hela samtal eller rad för rad.</span></a>
-        <a class="tile" href="#/rollspel"><span class="t-icon">🎭</span><strong>Rollspel</strong><span class="small">Välj roll och säg dina repliker högt.</span></a>
-        <a class="tile" href="#/fraser"><span class="t-icon">🗣️</span><strong>Fraser</strong><span class="small">Korta fraser att lyssna på och säga efter.</span></a>
-        <a class="tile" href="#/trana"><span class="t-icon">✏️</span><strong>Träna</strong><span class="small">Matcha, välj, bygg meningar och skriv.</span></a>
-        <a class="tile" href="#/ord"><span class="t-icon">📚</span><strong>Ord</strong><span class="small">Skolord och matteord med uttal.</span></a>
-        <a class="tile" href="#/grammatik"><span class="t-icon">🧩</span><strong>Grammatik</strong><span class="small">Korta regler, exempel och övningar.</span></a>
+      ${last && last.hash ? `<a class="continue" href="${esc(last.hash)}"><span class="c-emoji" aria-hidden="true">${esc(last.emoji || "▶")}</span><span class="c-txt"><small>Fortsätt där du var</small><strong>${esc(last.title)}</strong>${last.sub ? `<span>${esc(last.sub)}</span>` : ""}</span><span class="c-go" aria-hidden="true">›</span></a>` : ""}
+      <h2 class="section-title">Med elever</h2>
+      <div class="theme-list">${kids.map(row).join("")}</div>
+      <h2 class="section-title">Med vuxna</h2>
+      <div class="theme-list">${adults.map(row).join("")}</div>
+      <h2 class="section-title">Mer att öva</h2>
+      <div class="more-grid">
+        <a class="theme-row" href="#/ord"><span class="t-emoji" aria-hidden="true">📚</span><span class="t-txt"><strong>Ord</strong><span class="t-en">Skolord och matteord med uttal</span></span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="theme-row" href="#/grammatik"><span class="t-emoji" aria-hidden="true">🧩</span><span class="t-txt"><strong>Grammatik</strong><span class="t-en">Korta regler och övningar</span></span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="theme-row" href="#/trana"><span class="t-emoji" aria-hidden="true">✏️</span><span class="t-txt"><strong>Träna</strong><span class="t-en">Matcha, välj, bygg och skriv</span></span><span class="chev" aria-hidden="true">›</span></a>
       </div>
-      <div class="howto">
-        <div><strong>▶ Lyssna</strong><br>Allt läses upp med en brittisk röst. Tryck på 🐢 för att höra det långsamt.</div>
-        <div><strong>🐢 Långsamt</strong><br>Slå på Långsamt i listen högst upp så går all uppläsning lugnare.</div>
-        <div><strong>Svenska</strong><br>Stäng av Svensk översättning för att utmana dig. Klicka på en suddig rad för att se just den.</div>
-      </div>
-      <h2>Teman</h2>
-      <div class="grid themes">
-        ${THEMES.map((t) => `<a class="tile" href="#/tema/${t.id}"><span class="t-icon">${t.icon}</span><strong>${esc(t.sv)}</strong><span class="small" lang="en">${esc(t.en)}</span></a>`).join("")}
-      </div>`;
-  }
-
-  function pageTheme(id) {
-    const t = themeById(id);
-    if (!t) return pageHome();
-    app.innerHTML = `
-      <a class="back" href="#/">← Alla teman</a>
-      <h1>${t.icon} ${esc(t.sv)}</h1>
-      <p class="lead" lang="en">${esc(t.en)}</p>
-      <div class="grid sections">
-        <a class="tile" href="#/dialoger/${t.id}"><span class="t-icon">🎧</span><strong>Dialoger</strong><span class="small">${t.dialogues.length} samtal</span></a>
-        <a class="tile" href="#/rollspel/${t.id}"><span class="t-icon">🎭</span><strong>Rollspel</strong><span class="small">Säg din roll högt</span></a>
-        <a class="tile" href="#/fraser/${t.id}"><span class="t-icon">🗣️</span><strong>Fraser</strong><span class="small">${t.phrases.length} fraser</span></a>
-        <a class="tile" href="#/trana/${t.id}"><span class="t-icon">✏️</span><strong>Träna</strong><span class="small">Fyra övningstyper</span></a>
-      </div>`;
+      <details class="howto">
+        <summary>Så fungerar det</summary>
+        <ul>
+          <li><strong>▶ Lyssna:</strong> allt läses upp med en brittisk röst. Tryck på 🐢 för att höra det långsamt.</li>
+          <li><strong>🐢 Långsamt:</strong> knappen uppe till höger gör all uppläsning lugnare.</li>
+          <li><strong>Svenska:</strong> stäng av översättningen under inställningar (knappen uppe till höger) för att utmana dig. Tryck på en suddig rad för att se just den.</li>
+          <li><strong>Varje tema</strong> har dialoger att lyssna på, rollspel där du säger din roll högt, fraser att säga efter och övningar.</li>
+        </ul>
+      </details>`;
   }
 
   /* Dialoger */
-  function pageDialogues(id) {
-    const t = themeById(id) || THEMES[0];
+  function pageDialogues(t) {
+    remember(themeHref(t, "dialoger"), t.icon, t.sv, "Dialoger");
     app.innerHTML = `
-      <h1>Dialoger</h1>
-      <p class="lead">Lyssna på hela samtalet eller tryck på en rad för att höra just den. Prova "Bara lyssna" för att träna hörförståelse.</p>
+      ${themeHead(t, "dialoger")}
+      <p class="lead">Lyssna på hela samtalet eller tryck på ▶ för att höra en rad. Prova "Bara lyssna" för att träna hörförståelse.</p>
       ${voiceBanner()}
-      ${themeChips("dialoger", t.id)}
       ${t.dialogues.map((d, di) => dialogueCard(d, di)).join("")}`;
     app.querySelectorAll("[data-dialog]").forEach((card) => {
       const d = t.dialogues[+card.dataset.dialog];
@@ -299,7 +312,7 @@
             <button class="btn ghost" type="button" data-act="stop">${ICON_STOP.replace("<svg", '<svg width="14" height="14"')} Stopp</button>
           </div>
         </div>
-        <label class="muted" style="display:inline-flex;gap:6px;align-items:center;font-size:.92rem;cursor:pointer;margin-bottom:6px"><input type="checkbox" data-act="hide"> Bara lyssna (dölj engelskan)</label>
+        <label class="listen-only"><input type="checkbox" data-act="hide"> Bara lyssna (dölj engelskan)</label>
         ${d.lines.map((l) => `
           <div class="line">
             <div class="who ${keys.indexOf(l[0]) === 1 ? "r1" : ""}">${esc(d.roles[l[0]])}</div>
@@ -310,21 +323,20 @@
   }
 
   /* Rollspel */
-  function pageRoleplay(id, di, role) {
-    const t = themeById(id) || THEMES[0];
+  function pageRoleplay(t, di, role) {
     const d = di !== undefined ? t.dialogues[+di] : null;
     if (d && role && d.roles[role]) return runRoleplay(t, +di, role);
+    remember(themeHref(t, "rollspel"), t.icon, t.sv, "Rollspel");
     app.innerHTML = `
-      <h1>Rollspel</h1>
+      ${themeHead(t, "rollspel")}
       <p class="lead">Välj ett samtal och en roll. Datorn säger sina repliker. När det är din tur ser du vad du ska säga på svenska. Säg det högt på engelska och visa sedan facit.</p>
       ${voiceBanner()}
-      ${themeChips("rollspel", t.id)}
       ${t.dialogues.map((dd, i) => `
         <section class="card">
           <h2>${esc(dd.title)}</h2>
           <span class="muted" lang="en">${esc(dd.en)}</span>
           <div class="role-pick">
-            ${Object.entries(dd.roles).map(([k, name]) => `<a class="btn ${Object.keys(dd.roles)[0] === k ? "" : "secondary"}" href="#/rollspel/${t.id}/${i}/${k}">Jag är ${esc(name.toLowerCase())}</a>`).join("")}
+            ${Object.entries(dd.roles).map(([k, name]) => `<a class="btn ${Object.keys(dd.roles)[0] === k ? "" : "secondary"}" href="${themeHref(t, "rollspel", i, k)}">Jag är ${esc(name.toLowerCase())}</a>`).join("")}
           </div>
         </section>`).join("")}`;
   }
@@ -334,14 +346,14 @@
     let idx = 0;
     const other = Object.keys(d.roles).find((k) => k !== role);
     app.innerHTML = `
-      <a class="back" href="#/rollspel/${t.id}">← Tillbaka till rollspel</a>
+      <a class="back" href="${themeHref(t, "rollspel")}">‹ ${esc(t.sv)}: rollspel</a>
       <h1>${esc(d.title)}</h1>
       <p class="lead">Du är <strong>${esc(d.roles[role].toLowerCase())}</strong>. Datorn är ${esc(d.roles[other].toLowerCase())}.</p>
       <div class="chat" id="chat"></div>
       <div id="turn"></div>
       <div class="btn-row" style="margin-top:16px">
-        <a class="btn ghost small" href="#/rollspel/${t.id}/${di}/${role}" id="restart">↺ Börja om</a>
-        <a class="btn ghost small" href="#/rollspel/${t.id}/${di}/${other}">⇄ Byt roll</a>
+        <a class="btn ghost small" href="${themeHref(t, "rollspel", di, role)}" id="restart">↺ Börja om</a>
+        <a class="btn ghost small" href="${themeHref(t, "rollspel", di, other)}">⇄ Byt roll</a>
       </div>`;
     const chat = $("#chat"), turn = $("#turn");
     $("#restart").addEventListener("click", (e) => { e.preventDefault(); Speech.cancel(); runRoleplay(t, di, role); });
@@ -349,14 +361,14 @@
     const addBubble = (l, me) => {
       const div = document.createElement("div");
       div.className = "bubble" + (me ? " me" : "");
-      div.innerHTML = `<div class="who">${me ? "Du" : esc(d.roles[l[0]])}</div><div class="b-row"><div class="txt">${enSpan(l[1])}${svSpan(l[2])}</div>${playBtns(l[1]).replace(/icon-btn/g, "icon-btn").replace('class="icon-btn slow"', 'class="icon-btn slow" style="width:32px;height:32px"').replace('class="icon-btn"', 'class="icon-btn" style="width:32px;height:32px"')}</div>`;
+      div.innerHTML = `<div class="who">${me ? "Du" : esc(d.roles[l[0]])}</div><div class="b-row"><div class="txt">${enSpan(l[1])}${svSpan(l[2])}</div>${playBtns(l[1])}</div>`;
       chat.appendChild(div);
       div.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
 
     const step = async () => {
       if (idx >= d.lines.length) {
-        turn.innerHTML = `<div class="turn-card"><h3>Bra jobbat! 🎉</h3><div class="prompt">Samtalet är slut.</div><div class="btn-row"><button class="btn" type="button" id="again">Gör igen</button><a class="btn secondary" href="#/rollspel/${t.id}/${di}/${other}">Byt roll</a></div></div>`;
+        turn.innerHTML = `<div class="turn-card"><h3>Bra jobbat! 🎉</h3><div class="prompt">Samtalet är slut.</div><div class="btn-row"><button class="btn" type="button" id="again">Gör igen</button><a class="btn secondary" href="${themeHref(t, "rollspel", di, other)}">Byt roll</a></div></div>`;
         $("#again").addEventListener("click", () => runRoleplay(t, di, role));
         return;
       }
@@ -379,7 +391,7 @@
             <div class="hint">Säg repliken högt. Tryck sedan på Visa facit.</div>
             <div class="btn-row">
               <button class="btn" type="button" id="reveal">Visa och lyssna på facit</button>
-              <button class="btn ghost small" type="button" id="hint" style="color:#fff;border-color:#44557d">Ledtråd</button>
+              <button class="btn ghost small" type="button" id="hint">Ledtråd</button>
             </div>
           </div>`;
         $("#hint").addEventListener("click", (e) => {
@@ -403,13 +415,12 @@
   }
 
   /* Fraser */
-  function pagePhrases(id) {
-    const t = themeById(id) || THEMES[0];
+  function pagePhrases(t) {
+    remember(themeHref(t, "fraser"), t.icon, t.sv, "Fraser");
     app.innerHTML = `
-      <h1>Fraser</h1>
+      ${themeHead(t, "fraser")}
       <p class="lead">Lyssna och säg efter. Starta "Lyssna och säg efter" så läses varje fras upp och sedan får du en paus att säga den själv.</p>
       ${voiceBanner()}
-      ${themeChips("fraser", t.id)}
       <section class="card">
         <div class="repeat-box">
           <button class="btn" type="button" id="rep-start">${ICON_PLAY.replace("<svg", '<svg width="14" height="14"')} Lyssna och säg efter</button>
@@ -419,7 +430,7 @@
         </div>
       </section>
       <section class="card phrase-list">
-        <h2>${t.icon} ${esc(t.sv)}</h2>
+        <h2>Alla fraser</h2>
         ${t.phrases.map((p) => `
           <div class="line">
             <div class="txt">${enSpan(p[0])}${svSpan(p[1])}</div>
@@ -468,14 +479,14 @@
   function pageWords(listId) {
     const key = WORDS[listId] ? listId : "skolord";
     const list = WORDS[key];
+    remember(`#/ord/${key}`, list.icon, list.sv, "Ord");
     app.innerHTML = `
-      <h1>Ord</h1>
-      <p class="lead">Skolord och matteord med uttal. Tryck på ▶ för att höra ordet, eller 🐢 för att höra det långsamt.</p>
+      ${pageHead("Ord", "Skolord och matteord med uttal. Tryck på ▶ för att höra ordet, eller 🐢 för att höra det långsamt.")}
       ${voiceBanner()}
       <div class="chips">${Object.entries(WORDS).map(([k, w]) => `<a class="chip${k === key ? " active" : ""}" href="#/ord/${k}">${w.icon} ${esc(w.sv)}</a>`).join("")}</div>
       <div class="word-tools">
         <input class="search" type="search" id="word-search" placeholder="Sök på engelska eller svenska" aria-label="Sök ord">
-        <a class="btn secondary small" href="#/trana/${key}">✏️ Träna på de här orden</a>
+        <a class="btn secondary small" href="#/trana/${key}">✏️ Träna på orden</a>
       </div>
       <div id="word-groups">
         ${list.groups.map((g) => `
@@ -503,9 +514,9 @@
   /* ---------- Grammatik ---------- */
   function pageGrammar(id) {
     const g = GRAMMAR.find((x) => x.id === id) || GRAMMAR[0];
+    remember(`#/grammatik/${g.id}`, g.icon, g.sv, "Grammatik");
     app.innerHTML = `
-      <h1>Grammatik</h1>
-      <p class="lead">Den grammatik som oftast behövs när man pratar engelska i skolan. Läs regeln, lyssna på exemplen och testa dig själv.</p>
+      ${pageHead("Grammatik", "Den grammatik som oftast behövs när man pratar engelska i skolan. Läs regeln, lyssna på exemplen och testa dig själv.")}
       ${voiceBanner()}
       <div class="chips">${GRAMMAR.map((x) => `<a class="chip${x.id === g.id ? " active" : ""}" href="#/grammatik/${x.id}">${x.icon} ${esc(x.sv)}</a>`).join("")}</div>
       <section class="card rule-card">
@@ -582,28 +593,30 @@
   }
   const isWordSource = (src) => !!WORDS[src];
 
-  function pagePractice(src, ex) {
+  function pagePractice(src, ex, inTheme) {
     src = (themeById(src) || WORDS[src]) ? src : THEMES[0].id;
     if (!EXERCISES.find((e) => e.id === ex)) ex = "matcha";
     if (ex === "bygg" && isWordSource(src)) ex = "matcha";
+    const th = themeById(src);
+    const hrefFor = (s2, e2) => inTheme ? themeHref(th, "trana", e2) : `#/trana/${s2}/${e2}`;
+    if (inTheme) remember(themeHref(th, "trana"), th.icon, th.sv, "Träna");
     app.innerHTML = `
-      <h1>Träna</h1>
-      <p class="lead">Välj tema och övning. Svaren läses upp så att du hör uttalet.</p>
+      ${inTheme ? themeHead(th, "trana") : pageHead("Träna", "Välj tema eller ordlista och en övning. Svaren läses upp så att du hör uttalet.")}
       ${voiceBanner()}
       <div class="practice-top">
-        <label for="src" class="muted" style="font-weight:700">Tema:</label>
+        ${inTheme ? "" : `<label for="src" class="sr-only">Vad vill du träna på?</label>
         <select id="src" class="source-select">
           <optgroup label="Teman">${THEMES.map((t) => `<option value="${t.id}"${t.id === src ? " selected" : ""}>${t.icon} ${esc(t.sv)}</option>`).join("")}</optgroup>
           <optgroup label="Ordlistor">${Object.entries(WORDS).map(([k, w]) => `<option value="${k}"${k === src ? " selected" : ""}>${w.icon} ${esc(w.sv)}</option>`).join("")}</optgroup>
-        </select>
+        </select>`}
         <span class="score" id="score" hidden></span>
       </div>
       <div class="tabs" role="tablist">
         ${EXERCISES.map((e) => `<button class="tab${e.id === ex ? " active" : ""}" role="tab" type="button" data-ex="${e.id}"${e.id === "bygg" && isWordSource(src) ? ' disabled title="Bygg meningar finns för teman med fraser"' : ""}>${e.label}</button>`).join("")}
       </div>
       <section class="card" id="exercise"></section>`;
-    $("#src").addEventListener("change", (e) => { location.hash = `#/trana/${e.target.value}/${ex}`; });
-    app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { location.hash = `#/trana/${src}/${b.dataset.ex}`; }));
+    if (!inTheme) $("#src").addEventListener("change", (e) => { location.hash = hrefFor(e.target.value, ex); });
+    app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { location.hash = hrefFor(src, b.dataset.ex); }));
     const box = $("#exercise");
     const items = sourceItems(src);
     ({ matcha: exMatch, valj: exChoice, bygg: exBuild, skriv: exWrite })[ex](box, items, src, ex);
@@ -827,20 +840,40 @@
     if (o && !o.disabled) { e.preventDefault(); o.click(); }
   });
 
-  /* ---------- Router ---------- */
+  /* ---------- Router ----------
+     Teman: #/tema/<tema>/<dialoger|rollspel|fraser|trana>/…
+     Gamla adresser (#/dialoger/<tema> m.fl.) skickas vidare dit. */
   function route() {
     Speech.cancel();
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
     const [page, a, b, c] = parts;
-    document.querySelectorAll(".main-nav a").forEach((el) => el.classList.toggle("active", el.dataset.nav === page));
+    if (["dialoger", "rollspel", "fraser"].includes(page)) {
+      const last = store.get("last", null);
+      const lastTheme = last && last.hash && last.hash.split("/")[2];
+      const t = themeById(a) || themeById(lastTheme) || THEMES[0];
+      location.replace(themeHref(t, page, ...[b, c].filter((x) => x !== undefined)));
+      return;
+    }
+    const nav = (!page || page === "tema") ? "teman" : page;
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      const on = el.dataset.nav === nav;
+      el.classList.toggle("active", on);
+      if (on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+    });
     switch (page) {
-      case "dialoger": pageDialogues(a); break;
-      case "rollspel": pageRoleplay(a, b, c); break;
-      case "fraser": pagePhrases(a); break;
       case "trana": pagePractice(a, b); break;
       case "ord": pageWords(a); break;
       case "grammatik": pageGrammar(a); break;
-      case "tema": pageTheme(a); break;
+      case "tema": {
+        const t = themeById(a);
+        if (!t) { pageHome(); break; }
+        const tab = TABS.find((x) => x.id === b) ? b : "dialoger";
+        if (tab === "dialoger") pageDialogues(t);
+        else if (tab === "rollspel") pageRoleplay(t, c, parts[4]);
+        else if (tab === "fraser") pagePhrases(t);
+        else pagePractice(t.id, c, true);
+        break;
+      }
       default: pageHome();
     }
     window.scrollTo(0, 0);
