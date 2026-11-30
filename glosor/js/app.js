@@ -294,7 +294,9 @@
     const started = Object.keys(progress).filter((k) => CARDS.has(k)).length;
     const known = Object.keys(progress).filter((k) => CARDS.has(k) && isKnown(k)).length;
     const last = deckById(store.get("lastDeck", ""));
-    const fresh = DECKS.filter((d) => startedIn(d) === 0).slice(0, 3);
+    const SOC = "Jobb och samhälle";
+    const fresh = DECKS.filter((d) => d.group !== SOC && startedIn(d) === 0).slice(0, 3);
+    const soc = GROUPS.find((g) => g.title === SOC);
     app.innerHTML = `
       <section class="hello">
         <h1>Dagens glosor</h1>
@@ -309,7 +311,7 @@
         : started ? `<div class="banner done-banner">✅ Inget att repetera just nu. Lär dig några nya ord, eller kom tillbaka i morgon.</div>` : ""}
       ${last ? `<h2 class="section-title">Fortsätt</h2><div class="theme-list">${deckRow(last)}</div>` : ""}
       <h2 class="section-title">${started ? "Lär dig nya" : "Börja här"}</h2>
-      <div class="theme-list">${(fresh.length ? fresh : DECKS.slice(0, 3)).map(deckRow).join("")}</div>
+      <div class="theme-list">${(fresh.length ? fresh : DECKS.slice(0, 3)).map(deckRow).join("")}${soc ? groupRow(soc, "💼", "Work and society") : ""}</div>
       <p class="center"><a class="btn secondary" href="#/listor">Alla listor (${DECKS.length})</a></p>
       <details class="howto">
         <summary>Så fungerar det</summary>
@@ -321,6 +323,20 @@
           <li>Det du lärt dig sparas i den här webbläsaren på den här enheten.</li>
         </ul>
       </details>`;
+  }
+
+  const slug = (t) => t.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const groupRow = (g, icon, en) => {
+    const s = g.decks.reduce((n, d) => n + startedIn(d), 0), k = g.decks.reduce((n, d) => n + knownIn(d), 0);
+    return `<a class="theme-row" href="#/grupp/${slug(g.title)}"><span class="t-emoji" aria-hidden="true">${icon}</span><span class="t-txt"><strong>${esc(g.title)}</strong><span class="t-en" lang="en">${esc(en)}</span><span class="t-meta">${g.decks.length} listor · ${s ? `${k} kan du, ${s - k} på gång` : g.decks.map((d) => d.sv.toLowerCase()).join(", ")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
+  };
+  function pageGroup(id) {
+    const g = GROUPS.find((x) => slug(x.title) === id);
+    if (!g) return pageLists();
+    app.innerHTML = `
+      <div class="theme-head"><a class="back" href="#/">‹ Idag</a></div>
+      ${pageHead(esc(g.title), "Välj en lista för att se orden och börja öva.")}
+      <div class="theme-list">${g.decks.map(deckRow).join("")}</div>`;
   }
 
   function pageLists() {
@@ -556,7 +572,7 @@
   function route() {
     Speech.cancel();
     const [page, a, b] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
-    const nav = !page ? "idag" : page === "lista" ? "listor" : page === "ova" ? (["repetera"].includes(a) ? "idag" : a === "svara" ? "mina" : "listor") : page;
+    const nav = !page ? "idag" : (page === "lista" || page === "grupp") ? "listor" : page === "ova" ? (["repetera"].includes(a) ? "idag" : a === "svara" ? "mina" : "listor") : page;
     document.querySelectorAll("[data-nav]").forEach((el) => {
       const on = el.dataset.nav === nav;
       el.classList.toggle("active", on);
@@ -564,6 +580,7 @@
     });
     switch (page) {
       case "listor": pageLists(); break;
+      case "grupp": pageGroup(a); break;
       case "lista": pageDeck(deckById(a)); break;
       case "mina": pageMine(); break;
       case "ova": pagePractice(a, b); break;
