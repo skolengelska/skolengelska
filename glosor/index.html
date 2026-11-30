@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Word Bank – glosor och uttryck på engelska</title>
+  <meta name="description" content="Lär dig engelska ord och uttryck med glosor som repeteras lagom ofta: musik, tv, sport, nyheter, idiom och fraser från School Talk och Out and About.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Word Bank">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f7f4f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16121a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="Word Bank, startsida">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3d1f4a"/><path d="M14 16h36a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H31l-11 9v-9h-6a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5z" fill="#e8b84a"/><rect x="20" y="22" width="18" height="13" rx="2.5" fill="#3d1f4a" opacity=".45"/><rect x="25" y="25" width="19" height="14" rx="2.5" fill="#3d1f4a"/><path d="M29.5 30.5h10M29.5 34h6.5" stroke="#e8b84a" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Word Bank</span>
+      </a>
+      <nav class="main-nav top-nav" aria-label="Huvudmeny">
+        <a href="#/" data-nav="idag">Idag</a>
+        <a href="#/listor" data-nav="listor">Listor</a>
+        <a href="#/mina" data-nav="mina">Mina ord</a>
+      </nav>
+      <div class="header-tools">
+        <button class="pill-toggle" id="quick-slow" type="button" aria-pressed="false" title="Långsam uppläsning">🐢<span class="pill-label"> Långsamt</span></button>
+        <button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" title="Inställningar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="sr-only">Inställningar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sheet-backdrop" id="settings-backdrop" hidden></div>
+  <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="settings-title">Inställningar</h2>
+      <button class="btn ghost small" id="settings-close" type="button">Klar</button>
+    </div>
+    <div class="setting-list">
+      <label class="setting">
+        <span><strong>🐢 Långsam uppläsning</strong><small>All uppläsning går lugnare.</small></span>
+        <span class="switch"><input type="checkbox" id="opt-slow"><span class="slider"></span></span>
+      </label>
+      <label class="setting">
+        <span><strong>Svensk översättning</strong><small>Stäng av för att utmana dig. Tryck på en suddig rad för att se just den.</small></span>
+        <span class="switch"><input type="checkbox" id="opt-sv" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting">
+        <span><strong>Börja med engelska</strong><small>Glosorna visar engelskan först, och du säger vad det betyder.</small></span>
+        <span class="switch"><input type="checkbox" id="opt-enfirst"><span class="slider"></span></span>
+      </label>
+      <div class="setting setting-voice">
+        <label for="voice-select"><strong>Röst</strong><small>Välj en brittisk röst.</small></label>
+        <div class="voice-row">
+          <select id="voice-select"></select>
+          <button class="btn small" id="voice-test" type="button">Testa</button>
+        </div>
+        <p class="voice-note" id="voice-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap ios-tip-wrap" id="ios-tip" hidden>
+    <div class="banner ios-tip">
+      <span><strong>Hör du ingen uppläsning?</strong> Stäng av ljudlöst läge (knappen på sidan av iPhone, eller klockan i Kontrollcenter) och höj volymen.</span>
+      <button class="btn small" id="ios-tip-ok" type="button">OK</button>
+    </div>
+  </div>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">Word Bank · Glosor och uttryck på engelska. Hämtar också fraser och ord från <a href="../">School Talk</a> och <a href="../resa/">Out and About</a>. Uppläsningen sker med webbläsarens egna röster.</div>
+  </footer>
+
+  <nav class="tab-bar" aria-label="Huvudmeny">
+    <a href="#/" data-nav="idag"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Idag</a>
+    <a href="#/listor" data-nav="listor"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/></svg></span>Listor</a>
+    <a href="#/mina" data-nav="mina"><span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Mina ord</a>
+  </nav>
+
+  <script src="js/uttryck.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
