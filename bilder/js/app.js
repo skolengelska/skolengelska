@@ -250,17 +250,20 @@
      Emoji-personer i scenraderna ritas om som figurer. Ansikts-emoji (👧 👦 👨 …) blir en halvbild
      med huvudet där emojin satt, helkropps-emoji (🧍‍♀️ …) blir en hel figur.
      Extra flaggor: R:x,y eller L:x,y = handen till en punkt, P:x,y = peka mot en punkt. */
-  const SKIN = { a: "#f6d6bd", b: "#eebf9a", c: "#d39a6e", d: "#b07848", e: "#8a5636", f: "#5f3a24" };
+  const SKIN = { a: "#f7d9c2", b: "#efc4a0", c: "#d9a273", d: "#b97b4c", e: "#8d5a38", f: "#64402a" };
+  const CREAM = "#efe3cb", DENIM = "#6ea3d6", NAVY = "#2d4b82";
+  /* De tio eleverna (samma barn som på bilden överst på startsidan). */
   const PEOPLE = {
-    ella:   { skin: SKIN.b, hair: "#6b3a1e", style: "pony",  top: "#f08a4b", bottom: "#6c5ce7", shoes: "#ffffff" },
-    sam:    { skin: SKIN.e, hair: "#1d1714", style: "afro",  top: "#3d8fd6", bottom: "#2f3a56", shoes: "#f2f2f2" },
-    ana:    { skin: SKIN.c, hair: "#2b1d16", style: "curly", top: "#f4c542", bottom: "#2a9d8f", shoes: "#3a3a3a", skirt: true },
-    leo:    { skin: SKIN.a, hair: "#d8a24a", style: "short", top: "#5cb85c", bottom: "#3b4a6b", shoes: "#ffffff" },
-    amira:  { skin: SKIN.d, hair: "#7b4fc4", style: "hijab", top: "#f4a261", bottom: "#264653", shoes: "#ffffff" },
-    kenji:  { skin: SKIN.b, hair: "#141414", style: "straight", top: "#e63946", bottom: "#457b9d", shoes: "#ffffff" },
-    yuki:   { skin: SKIN.a, hair: "#141414", style: "bob",   top: "#f28cb1", bottom: "#3d5a80", shoes: "#ffffff" },
-    theo:   { skin: SKIN.c, hair: "#2b1d16", style: "afro",  top: "#7fb069", bottom: "#33415c", shoes: "#ffffff" },
-    zara:   { skin: SKIN.f, hair: "#141414", style: "bun",   top: "#c2185b", bottom: "#3a3a6a", shoes: "#ffffff" },
+    leo:    { skin: SKIN.a, hair: "#8a4b2c", style: "curlytop", top: "#5d6b3b", bottom: DENIM, shoes: "#ffffff", hood: true, phones: true, cargo: true, pack: NAVY },
+    amira:  { skin: SKIN.c, hair: "#e6d6b8", style: "hijab", top: CREAM, bottom: "#7a4a33", shoes: "#e0645a", skirt: "long", pack: "#e88a95" },
+    yuki:   { skin: SKIN.b, hair: "#1b1716", style: "bob", top: NAVY, bottom: "#ece0c2", shoes: "#5a8fd0", wide: true, rings: true, pack: "#f0b53a" },
+    sam:    { skin: SKIN.e, hair: "#1b1716", style: "afro", top: CREAM, bottom: "#6d7642", shoes: "#3b3b3b", sleeve: "short", glasses: true, cargo: true, pack: "#c9443b" },
+    ella:   { skin: SKIN.a, hair: "#f1d27e", style: "wavy", top: "#c23b32", bottom: DENIM, shoes: "#ffffff", wide: true, rings: true },
+    kenji:  { skin: SKIN.c, hair: "#1b1716", style: "capback", top: NAVY, bottom: "#d2bd93", shoes: "#ffffff", hood: true, cargo: true, pack: "#f0b53a", hat: "#ece1c8" },
+    zara:   { skin: SKIN.e, hair: "#1b1716", style: "bun", top: "#f2b33d", bottom: "#5b8fc8", shoes: "#2d3d5c", cargo: true, wide: true, rings: true },
+    theo:   { skin: SKIN.a, hair: "#e0602e", style: "curlytop", top: "#2f7a4c", inner: CREAM, plaid: "#1d5234", bottom: DENIM, shoes: "#d9473e", pack: "#3c6fb5" },
+    ana:    { skin: SKIN.d, hair: "#4a2b1c", style: "wavy", top: CREAM, bottom: DENIM, shoes: "#f3ead6", cargo: true, wide: true, rings: true, pack: "#6ea3d6" },
+    noah:   { skin: SKIN.b, hair: "#1b1716", style: "messy", top: "#d5c29c", inner: "#2b2b2e", bottom: "#38383c", shoes: "#2d4b82", glasses: true, pack: NAVY },
     man:    { skin: SKIN.c, hair: "#4a2c1d", style: "short", top: "#4a6fa5", bottom: "#3b3b3b", shoes: "#2b2b2b", beard: true, adult: true },
     man2:   { skin: SKIN.e, hair: "#1a1a1a", style: "buzz",  top: "#2a9d8f", bottom: "#33415c", shoes: "#2b2b2b", adult: true },
     man3:   { skin: SKIN.a, hair: "#b8532a", style: "short", top: "#e9c46a", bottom: "#4a4e69", shoes: "#2b2b2b", adult: true, glasses: true },
@@ -271,40 +274,51 @@
   };
   // emoji → [figur, halvbild (b) eller hel (f)]
   const EMOJI_PEOPLE = {
-    "👧": ["ella", "b"], "👦": ["sam", "b"], "🧒": ["leo", "b"], "👦🏽": ["kenji", "b"], "🧒🏻": ["amira", "b"],
+    "👧": ["ella", "b"], "👦": ["sam", "b"], "🧒": ["leo", "b"], "👦🏽": ["kenji", "b"], "🧒🏻": ["yuki", "b"],
     "👨": ["man", "b"], "👨🏽": ["man2", "b"], "👨🏻‍🦰": ["man3", "b"], "👨‍💼": ["man2", "b"],
     "👩": ["woman", "b"], "👩🏾": ["woman2", "b"], "👩🏼‍🦱": ["woman3", "b"], "👩‍💼": ["woman2", "b"],
     "🧑‍🏫": ["teacher", "b"], "🧑‍🎓": ["ana", "b"],
     "🧍‍♀️": ["ella", "f"], "🧍‍♂️": ["sam", "f"], "🧍": ["amira", "f"]
   };
-  const ALT = { ella: ["ana", "zara", "amira"], sam: ["leo", "kenji"], amira: ["kenji", "zara", "leo", "ana", "sam", "ella"], leo: ["kenji", "sam"], ana: ["zara", "ella"], man: ["man2", "man3"], woman: ["woman2", "woman3"] };
+  const ALT = { ella: ["zara", "ana", "amira", "yuki"], sam: ["leo", "kenji", "theo", "noah"], amira: ["kenji", "zara", "leo", "ana", "theo", "yuki", "noah"], leo: ["kenji", "theo", "noah"], ana: ["zara", "yuki", "amira"], yuki: ["amira", "zara", "ana"], man: ["man2", "man3"], woman: ["woman2", "woman3"] };
 
   const ADULTS = Object.keys(PEOPLE).filter((k) => PEOPLE[k].adult), KIDS = Object.keys(PEOPLE).filter((k) => !PEOPLE[k].adult);
   function figureSvg(name, X0, top, u, opt) {
     const P = PEOPLE[name] || PEOPLE.ella;
-    const S = P.skin, sx = (v) => +(X0 + v * u * (opt.flip ? -1 : 1)).toFixed(2), sy = (v) => +(top + v * u).toFixed(2), su = (v) => +(v * u).toFixed(2);
+    const fl = opt.flip ? -1 : 1;
+    const S = P.skin, sx = (v) => +(X0 + v * u * fl).toFixed(2), sy = (v) => +(top + v * u).toFixed(2), su = (v) => +(v * u).toFixed(2);
     const dark = "#2b211a";
+    const ol = (w) => ` stroke="${dark}" stroke-width="${su(w || .7)}" stroke-linejoin="round"`;
+    const olh = ol(.5); // i huvudgruppen (skalas upp)
     let back = "", body = "", front = "";
     // hår bakom huvudet
-    if (P.style === "long") back += `<path d="M${sx(-7.6)} ${sy(5)} Q${sx(-9)} ${sy(20)} ${sx(-7)} ${sy(25)} L${sx(7)} ${sy(25)} Q${sx(9)} ${sy(20)} ${sx(7.6)} ${sy(5)} Z" fill="${P.hair}"/>`;
-    if (P.style === "pony") back += `<ellipse cx="${sx(7.4)}" cy="${sy(9)}" rx="${su(2.6)}" ry="${su(5.6)}" fill="${P.hair}" transform="rotate(${opt.flip ? -18 : 18} ${sx(7.4)} ${sy(9)})"/>`;
-    if (P.style === "curly") [[-7, 10], [7, 10], [-7.6, 15], [7.6, 15], [-6.4, 19], [6.4, 19]].forEach(([a, b]) => { back += `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(3)}" fill="${P.hair}"/>`; });
-    if (P.style === "hijab") back += `<path d="M${sx(-8.2)} ${sy(8)} Q${sx(-8.6)} ${sy(-2.6)} ${sx(0)} ${sy(-2.4)} Q${sx(8.6)} ${sy(-2.6)} ${sx(8.2)} ${sy(8)} L${sx(9.5)} ${sy(23)} L${sx(-9.5)} ${sy(23)} Z" fill="${P.hair}"/>`;
+    if (P.style === "long") back += `<path d="M${sx(-7.6)} ${sy(5)} Q${sx(-9)} ${sy(20)} ${sx(-7)} ${sy(25)} L${sx(7)} ${sy(25)} Q${sx(9)} ${sy(20)} ${sx(7.6)} ${sy(5)} Z" fill="${P.hair}"${olh}/>`;
+    if (P.style === "wavy") back += `<path d="M${sx(-7)} ${sy(3)} Q${sx(-10.4)} ${sy(8)} ${sx(-8.6)} ${sy(12)} Q${sx(-11)} ${sy(16)} ${sx(-8.8)} ${sy(20)} Q${sx(-10.6)} ${sy(24)} ${sx(-7)} ${sy(26)} Q${sx(-4)} ${sy(24.6)} ${sx(-3)} ${sy(22)} L${sx(3)} ${sy(22)} Q${sx(4)} ${sy(24.6)} ${sx(7)} ${sy(26)} Q${sx(10.6)} ${sy(24)} ${sx(8.8)} ${sy(20)} Q${sx(11)} ${sy(16)} ${sx(8.6)} ${sy(12)} Q${sx(10.4)} ${sy(8)} ${sx(7)} ${sy(3)} Z" fill="${P.hair}"${olh}/>`;
+    if (P.style === "curly") [[-7, 10], [7, 10], [-7.6, 15], [7.6, 15], [-6.4, 19], [6.4, 19]].forEach(([a, b]) => { back += `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(3)}" fill="${P.hair}"${olh}/>`; });
+    if (P.style === "hijab") back += `<path d="M${sx(-8.2)} ${sy(8)} Q${sx(-8.6)} ${sy(-2.6)} ${sx(0)} ${sy(-2.4)} Q${sx(8.6)} ${sy(-2.6)} ${sx(8.2)} ${sy(8)} L${sx(9.5)} ${sy(23)} L${sx(-9.5)} ${sy(23)} Z" fill="${P.hair}"${olh}/>`;
+    if (P.style === "bun") back += `<circle cx="${sx(0)}" cy="${sy(-2.8)}" r="${su(3.2)}" fill="${P.hair}"${olh}/>`;
+    // ryggsäck som sticker fram bakom kroppen
+    if (P.pack) body += `<path d="M${sx(-9)} ${sy(22)} Q${sx(-15.4)} ${sy(23)} ${sx(-15)} ${sy(32)} L${sx(-14.4)} ${sy(44)} Q${sx(-14)} ${sy(47)} ${sx(-9.6)} ${sy(46.6)} Z" fill="${P.pack}"${ol()}/>`;
     // ben och skor
-    const legTop = 49, legBot = 95;
-    if (P.skirt) {
+    const legTop = 49, legBot = 93.6, wb = P.wide ? 10 : 8.8;
+    if (P.skirt === "long") {
+      body += `<line x1="${sx(-3.4)}" y1="${sy(80)}" x2="${sx(-3.6)}" y2="${sy(legBot)}" stroke="${S}" stroke-width="${su(4.2)}" stroke-linecap="round"/><line x1="${sx(3.4)}" y1="${sy(80)}" x2="${sx(3.6)}" y2="${sy(legBot)}" stroke="${S}" stroke-width="${su(4.2)}" stroke-linecap="round"/>`;
+      body += `<path d="M${sx(-9.4)} ${sy(legTop - 1)} L${sx(9.4)} ${sy(legTop - 1)} L${sx(12.4)} ${sy(89)} L${sx(-12.4)} ${sy(89)} Z" fill="${P.bottom}"${ol()}/><path d="M${sx(-3)} ${sy(55)} L${sx(-4.4)} ${sy(87)} M${sx(3)} ${sy(55)} L${sx(4.4)} ${sy(87)}" stroke="${dark}" stroke-width="${su(.4)}" opacity=".45"/>`;
+    } else if (P.skirt) {
       body += `<line x1="${sx(-3.4)}" y1="${sy(60)}" x2="${sx(-3.6)}" y2="${sy(legBot)}" stroke="${S}" stroke-width="${su(4.4)}" stroke-linecap="round"/><line x1="${sx(3.4)}" y1="${sy(60)}" x2="${sx(3.6)}" y2="${sy(legBot)}" stroke="${S}" stroke-width="${su(4.4)}" stroke-linecap="round"/>`;
-      body += `<path d="M${sx(-9)} ${sy(legTop - 1)} L${sx(9)} ${sy(legTop - 1)} L${sx(12)} ${sy(66)} L${sx(-12)} ${sy(66)} Z" fill="${P.bottom}"/>`;
+      body += `<path d="M${sx(-9)} ${sy(legTop - 1)} L${sx(9)} ${sy(legTop - 1)} L${sx(12)} ${sy(66)} L${sx(-12)} ${sy(66)} Z" fill="${P.bottom}"${ol()}/>`;
     } else {
-      body += `<path d="M${sx(-9)} ${sy(legTop - 1)} L${sx(9)} ${sy(legTop - 1)} L${sx(8.6)} ${sy(legBot)} L${sx(1)} ${sy(legBot)} L${sx(0)} ${sy(60)} L${sx(-1)} ${sy(legBot)} L${sx(-8.6)} ${sy(legBot)} Z" fill="${P.bottom}"/>`;
+      body += `<path d="M${sx(-9)} ${sy(legTop - 1)} L${sx(9)} ${sy(legTop - 1)} L${sx(wb)} ${sy(legBot)} L${sx(1)} ${sy(legBot)} L${sx(0)} ${sy(60)} L${sx(-1)} ${sy(legBot)} L${sx(-wb)} ${sy(legBot)} Z" fill="${P.bottom}"${ol()}/>`;
+      if (P.cargo) body += [-1, 1].map((s) => `<rect x="${Math.min(sx(s * 5.4), sx(s * 9.4))}" y="${sy(68)}" width="${su(4)}" height="${su(8)}" rx="${su(.6)}" fill="${P.bottom}"${ol(.5)}/><line x1="${sx(s * 5.4)}" y1="${sy(70)}" x2="${sx(s * 9.4)}" y2="${sy(70)}" stroke="${dark}" stroke-width="${su(.5)}"/>`).join("");
     }
-    body += `<ellipse cx="${sx(-5)}" cy="${sy(96.6)}" rx="${su(4.8)}" ry="${su(2.1)}" fill="${P.shoes}" stroke="${dark}" stroke-width="${su(.5)}"/><ellipse cx="${sx(5)}" cy="${sy(96.6)}" rx="${su(4.8)}" ry="${su(2.1)}" fill="${P.shoes}" stroke="${dark}" stroke-width="${su(.5)}"/>`;
-    // armar (bakom tröjan vid axeln, men händerna syns)
+    body += [-1, 1].map((s) => `<path d="M${sx(s * 5 - 4.8)} ${sy(97.4)} Q${sx(s * 5 - 4.6)} ${sy(93.4)} ${sx(s * 5)} ${sy(93.6)} Q${sx(s * 5 + 4.6)} ${sy(93.4)} ${sx(s * 5 + 4.8)} ${sy(97.4)} Z" fill="${P.shoes}"${ol(.55)}/><line x1="${sx(s * 5 - 4.6)}" y1="${sy(96.6)}" x2="${sx(s * 5 + 4.6)}" y2="${sy(96.6)}" stroke="${P.shoes === "#ffffff" ? "#cfc6b8" : "#ffffff"}" stroke-width="${su(.9)}"/>`).join("");
+    // armar (ärmen följer armen, handen syns)
+    const sleeveC = P.top;
     const arm = (side, target, point) => {
       const shx = side * 9.4, shy = 21.5;
       let hx = side * 12.6, hy = 47, ex = side * 13, ey = 34;
       if (target) {
-        let tx = ((target[0] * 1.6) - X0) / u * (opt.flip ? -1 : 1), ty = (target[1] - top) / u;
+        let tx = ((target[0] * 1.6) - X0) / u * fl, ty = (target[1] - top) / u;
         const dx = tx - shx, dy = ty - shy, d = Math.hypot(dx, dy) || 1, L = 29;
         if (d > L) { tx = shx + dx / d * L; ty = shy + dy / d * L; }
         hx = tx; hy = ty;
@@ -312,45 +326,66 @@
         const bend = Math.sqrt(Math.max(0, (L / 2) ** 2 - (dd / 2) ** 2));
         ex = (shx + hx) / 2 + (-dy / d) * bend * side * (dy < 0 ? -1 : 1) * .6; ey = (shy + hy) / 2 + Math.abs(dx / d) * bend * .6;
       }
-      let s = `<polyline points="${sx(shx)},${sy(shy)} ${sx(ex)},${sy(ey)} ${sx(hx)},${sy(hy)}" fill="none" stroke="${S}" stroke-width="${su(4.4)}" stroke-linecap="round" stroke-linejoin="round"/>`;
-      s += `<line x1="${sx(shx)}" y1="${sy(shy)}" x2="${sx(shx + (ex - shx) * .55)}" y2="${sy(shy + (ey - shy) * .55)}" stroke="${P.top}" stroke-width="${su(5.8)}" stroke-linecap="round"/>`;
-      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.9)}" fill="${S}"/>`;
-      if (point) { const a = Math.atan2(hy - ey, hx - ex); s += `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(hx + Math.cos(a) * 4.4)}" y2="${sy(hy + Math.sin(a) * 4.4)}" stroke="${S}" stroke-width="${su(1.9)}" stroke-linecap="round"/>`; }
+      const pts = (a, b) => `${sx(a)},${sy(b)}`;
+      const wx = ex + (hx - ex) * .8, wy = ey + (hy - ey) * .8;
+      let s = `<polyline points="${pts(shx, shy)} ${pts(ex, ey)} ${pts(hx, hy)}" fill="none" stroke="${dark}" stroke-width="${su(5.6)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<polyline points="${pts(shx, shy)} ${pts(ex, ey)} ${pts(hx, hy)}" fill="none" stroke="${S}" stroke-width="${su(4.2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (P.sleeve === "short") {
+        s += `<line x1="${sx(shx)}" y1="${sy(shy)}" x2="${sx(shx + (ex - shx) * .55)}" y2="${sy(shy + (ey - shy) * .55)}" stroke="${dark}" stroke-width="${su(7.2)}" stroke-linecap="round"/><line x1="${sx(shx)}" y1="${sy(shy)}" x2="${sx(shx + (ex - shx) * .55)}" y2="${sy(shy + (ey - shy) * .55)}" stroke="${sleeveC}" stroke-width="${su(5.8)}" stroke-linecap="round"/>`;
+      } else {
+        s += `<polyline points="${pts(shx, shy)} ${pts(ex, ey)} ${pts(wx, wy)}" fill="none" stroke="${dark}" stroke-width="${su(6.6)}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts(shx, shy)} ${pts(ex, ey)} ${pts(wx, wy)}" fill="none" stroke="${sleeveC}" stroke-width="${su(5.2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.7)}" fill="${S}"${ol(.55)}/>`;
+      if (point) { const a = Math.atan2(hy - ey, hx - ex); s += `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(hx + Math.cos(a) * 4.4)}" y2="${sy(hy + Math.sin(a) * 4.4)}" stroke="${dark}" stroke-width="${su(2.9)}" stroke-linecap="round"/><line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(hx + Math.cos(a) * 4.4)}" y2="${sy(hy + Math.sin(a) * 4.4)}" stroke="${S}" stroke-width="${su(1.8)}" stroke-linecap="round"/><circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.2)}" fill="${S}"/>`; }
       return s;
     };
     // tröja
-    const torso = `<path d="M${sx(-10.4)} ${sy(23)} Q${sx(-10.4)} ${sy(18.4)} ${sx(-5.6)} ${sy(18)} L${sx(5.6)} ${sy(18)} Q${sx(10.4)} ${sy(18.4)} ${sx(10.4)} ${sy(23)} L${sx(9.4)} ${sy(51)} L${sx(-9.4)} ${sy(51)} Z" fill="${P.top}"/>`;
-    const neck = `<rect x="${Math.min(sx(-2), sx(2))}" y="${sy(13.5)}" width="${su(4)}" height="${su(5.5)}" fill="${S}"/>` + `<path d="M${sx(-2.6)} ${sy(18)} Q${sx(0)} ${sy(21)} ${sx(2.6)} ${sy(18)}" fill="${S}"/>`;
+    const torsoD = `M${sx(-10.4)} ${sy(23)} Q${sx(-10.4)} ${sy(18.4)} ${sx(-5.6)} ${sy(18)} L${sx(5.6)} ${sy(18)} Q${sx(10.4)} ${sy(18.4)} ${sx(10.4)} ${sy(23)} L${sx(9.4)} ${sy(51)} L${sx(-9.4)} ${sy(51)} Z`;
+    let torso = `<path d="${torsoD}" fill="${P.top}"${ol()}/>`;
+    if (P.plaid) torso += [26, 32.5, 39, 45.5].map((y) => `<line x1="${sx(-10)}" y1="${sy(y)}" x2="${sx(10)}" y2="${sy(y)}" stroke="${P.plaid}" stroke-width="${su(.9)}"/>`).join("") + [-6.4, -3, 3, 6.4].map((x) => `<line x1="${sx(x)}" y1="${sy(19)}" x2="${sx(x * .95)}" y2="${sy(50.4)}" stroke="${P.plaid}" stroke-width="${su(.9)}"/>`).join("");
+    if (P.inner) torso += `<path d="M${sx(-3.4)} ${sy(18.4)} L${sx(3.4)} ${sy(18.4)} L${sx(3.8)} ${sy(50.6)} L${sx(-3.8)} ${sy(50.6)} Z" fill="${P.inner}"${ol(.55)}/>`;
+    if (!P.inner && !P.hood && P.style !== "hijab") torso += `<path d="M${sx(-3.6)} ${sy(18.2)} Q${sx(0)} ${sy(21.4)} ${sx(3.6)} ${sy(18.2)}" fill="none" stroke="${dark}" stroke-width="${su(.5)}"/>`;
+    if (!P.adult) torso += `<line x1="${sx(-9.3)}" y1="${sy(48.6)}" x2="${sx(9.3)}" y2="${sy(48.6)}" stroke="${dark}" stroke-width="${su(.45)}" opacity=".6"/>`;
+    if (P.hood) torso += `<path d="M${sx(-6.4)} ${sy(18.4)} Q${sx(-7)} ${sy(14.6)} ${sx(0)} ${sy(14.8)} Q${sx(7)} ${sy(14.6)} ${sx(6.4)} ${sy(18.4)} Q${sx(0)} ${sy(23.4)} ${sx(-6.4)} ${sy(18.4)} Z" fill="${P.top}"${ol(.6)}/><path d="M${sx(-1.6)} ${sy(21)} L${sx(-1.9)} ${sy(28)} M${sx(1.6)} ${sy(21)} L${sx(1.9)} ${sy(28)}" stroke="#f4efe6" stroke-width="${su(.6)}" stroke-linecap="round"/>`;
+    const neck = `<rect x="${Math.min(sx(-2), sx(2))}" y="${sy(13.5)}" width="${su(4)}" height="${su(5.5)}" fill="${S}"/>`;
+    let straps = "";
+    if (P.pack || opt.bag) { const c = P.pack || "#3b3b5c"; straps = [-1, 1].map((s) => `<path d="M${sx(s * 6.4)} ${sy(18.6)} Q${sx(s * 7.6)} ${sy(27)} ${sx(s * 7.2)} ${sy(36)}" fill="none" stroke="${dark}" stroke-width="${su(2.4)}" stroke-linecap="round"/><path d="M${sx(s * 6.4)} ${sy(18.6)} Q${sx(s * 7.6)} ${sy(27)} ${sx(s * 7.2)} ${sy(36)}" fill="none" stroke="${c}" stroke-width="${su(1.3)}" stroke-linecap="round"/>`).join(""); }
+    let phones = "";
+    if (P.phones) phones = `<path d="M${sx(-5)} ${sy(17.6)} Q${sx(0)} ${sy(22.6)} ${sx(5)} ${sy(17.6)}" fill="none" stroke="#f4f1ea" stroke-width="${su(1.1)}"/>` + [-1, 1].map((s) => `<ellipse cx="${sx(s * 5.2)}" cy="${sy(17.4)}" rx="${su(2.1)}" ry="${su(2.4)}" fill="#f4f1ea"${ol(.55)}/><ellipse cx="${sx(s * 5.2)}" cy="${sy(17.4)}" rx="${su(.9)}" ry="${su(1.1)}" fill="#bdb6aa"/>`).join("");
     const armL = arm(-1, opt.L || (opt.P && opt.side === -1 ? opt.P : null), opt.side === -1 && !!opt.P);
     const armR = arm(1, opt.R || (opt.P && opt.side !== -1 ? opt.P : null), opt.side !== -1 && !!opt.P);
-    body += neck + torso + armL + armR;
-    if (opt.bag) body += `<path d="M${sx(-6)} ${sy(18.5)} L${sx(-5)} ${sy(36)}M${sx(6)} ${sy(18.5)} L${sx(5)} ${sy(36)}" stroke="#3b3b5c" stroke-width="${su(1.4)}" stroke-linecap="round"/>`;
+    body += neck + torso + straps + phones + armL + armR;
     // huvud
-    let head = `<circle cx="${sx(-6.3)}" cy="${sy(9)}" r="${su(1.6)}" fill="${S}"/><circle cx="${sx(6.3)}" cy="${sy(9)}" r="${su(1.6)}" fill="${S}"/>`;
-    head += `<ellipse cx="${sx(0)}" cy="${sy(8)}" rx="${su(6.2)}" ry="${su(7.2)}" fill="${S}"/>`;
+    let head = `<circle cx="${sx(-6.3)}" cy="${sy(9)}" r="${su(1.6)}" fill="${S}"${olh}/><circle cx="${sx(6.3)}" cy="${sy(9)}" r="${su(1.6)}" fill="${S}"${olh}/>`;
+    head += `<ellipse cx="${sx(0)}" cy="${sy(8)}" rx="${su(6.2)}" ry="${su(7.2)}" fill="${S}"${olh}/>`;
     // ansikte
     head += `<circle cx="${sx(-2.4)}" cy="${sy(8.8)}" r="${su(.85)}" fill="${dark}"/><circle cx="${sx(2.4)}" cy="${sy(8.8)}" r="${su(.85)}" fill="${dark}"/>`;
-    head += `<path d="M${sx(-3.4)} ${sy(6.6)} q${su(1) * (opt.flip ? -1 : 1)} ${su(-.8)} ${su(2) * (opt.flip ? -1 : 1)} 0 M${sx(1.4)} ${sy(6.6)} q${su(1) * (opt.flip ? -1 : 1)} ${su(-.8)} ${su(2) * (opt.flip ? -1 : 1)} 0" fill="none" stroke="${dark}" stroke-width="${su(.45)}" stroke-linecap="round"/>`;
+    head += `<path d="M${sx(-3.4)} ${sy(6.6)} q${su(1) * fl} ${su(-.8)} ${su(2) * fl} 0 M${sx(1.4)} ${sy(6.6)} q${su(1) * fl} ${su(-.8)} ${su(2) * fl} 0" fill="none" stroke="${dark}" stroke-width="${su(.45)}" stroke-linecap="round"/>`;
     head += `<path d="M${sx(-1.9)} ${sy(11.4)} Q${sx(0)} ${sy(13.2)} ${sx(1.9)} ${sy(11.4)}" fill="none" stroke="${dark}" stroke-width="${su(.6)}" stroke-linecap="round"/>`;
-    head += `<circle cx="${sx(-3.8)}" cy="${sy(11)}" r="${su(1.1)}" fill="#e8737a" opacity=".28"/><circle cx="${sx(3.8)}" cy="${sy(11)}" r="${su(1.1)}" fill="#e8737a" opacity=".28"/>`;
+    head += `<circle cx="${sx(-3.8)}" cy="${sy(11)}" r="${su(1.1)}" fill="#e8737a" opacity=".3"/><circle cx="${sx(3.8)}" cy="${sy(11)}" r="${su(1.1)}" fill="#e8737a" opacity=".3"/>`;
     if (P.glasses) head += `<circle cx="${sx(-2.4)}" cy="${sy(8.8)}" r="${su(1.9)}" fill="none" stroke="${dark}" stroke-width="${su(.4)}"/><circle cx="${sx(2.4)}" cy="${sy(8.8)}" r="${su(1.9)}" fill="none" stroke="${dark}" stroke-width="${su(.4)}"/><line x1="${sx(-.5)}" y1="${sy(8.8)}" x2="${sx(.5)}" y2="${sy(8.8)}" stroke="${dark}" stroke-width="${su(.4)}"/>`;
     if (P.beard) head += `<path d="M${sx(-5.8)} ${sy(9)} Q${sx(-5.4)} ${sy(15.6)} ${sx(0)} ${sy(15.6)} Q${sx(5.4)} ${sy(15.6)} ${sx(5.8)} ${sy(9)} Q${sx(4)} ${sy(13.4)} ${sx(0)} ${sy(13.6)} Q${sx(-4)} ${sy(13.4)} ${sx(-5.8)} ${sy(9)} Z" fill="${P.hair}"/>`;
+    if (P.rings) head += `<circle cx="${sx(-6.4)}" cy="${sy(11.2)}" r="${su(.75)}" fill="none" stroke="#e0a72c" stroke-width="${su(.45)}"/><circle cx="${sx(6.4)}" cy="${sy(11.2)}" r="${su(.75)}" fill="none" stroke="#e0a72c" stroke-width="${su(.45)}"/>`;
     // hår ovanpå
-    const cap = (fringe) => `<path d="M${sx(-6.5)} ${sy(9.5)} C${sx(-7.6)} ${sy(-.5)} ${sx(-2)} ${sy(-1.8)} ${sx(0)} ${sy(-1.6)} C${sx(2)} ${sy(-1.8)} ${sx(7.6)} ${sy(-.5)} ${sx(6.5)} ${sy(9.5)} C${sx(5.6)} ${sy(5)} ${sx(3)} ${sy(fringe)} ${sx(0)} ${sy(fringe)} C${sx(-3)} ${sy(fringe)} ${sx(-5.6)} ${sy(5)} ${sx(-6.5)} ${sy(9.5)} Z" fill="${P.hair}"/>`;
+    const cap = (fringe) => `<path d="M${sx(-6.5)} ${sy(9.5)} C${sx(-7.6)} ${sy(-.5)} ${sx(-2)} ${sy(-1.8)} ${sx(0)} ${sy(-1.6)} C${sx(2)} ${sy(-1.8)} ${sx(7.6)} ${sy(-.5)} ${sx(6.5)} ${sy(9.5)} C${sx(5.6)} ${sy(5)} ${sx(3)} ${sy(fringe)} ${sx(0)} ${sy(fringe)} C${sx(-3)} ${sy(fringe)} ${sx(-5.6)} ${sy(5)} ${sx(-6.5)} ${sy(9.5)} Z" fill="${P.hair}"${olh}/>`;
+    const bumps = (list, r) => list.map(([a, b]) => `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(r)}" fill="${P.hair}"${olh}/>`).join("");
     switch (P.style) {
-      case "short": case "pony": case "long": case "straight": case "bob": head += cap(P.style === "short" ? 3.2 : 4); break;
+      case "short": case "pony": case "long": case "straight": head += cap(P.style === "short" ? 3.2 : 4); break;
+      case "wavy": head += cap(3.6) + `<path d="M${sx(-6.4)} ${sy(5)} Q${sx(-8.4)} ${sy(10)} ${sx(-6.6)} ${sy(14)}" fill="none" stroke="${P.hair}" stroke-width="${su(2.2)}" stroke-linecap="round"/>`; break;
+      case "bob": head += `<path d="M${sx(-6.8)} ${sy(13.6)} L${sx(-7)} ${sy(4)} C${sx(-7.2)} ${sy(-1.6)} ${sx(7.2)} ${sy(-1.6)} ${sx(7)} ${sy(4)} L${sx(6.8)} ${sy(13.6)} L${sx(5.2)} ${sy(13.6)} L${sx(5.4)} ${sy(5)} L${sx(-5.4)} ${sy(5)} L${sx(-5.2)} ${sy(13.6)} Z" fill="${P.hair}"${olh}/>`; break;
       case "buzz": head += `<path d="M${sx(-6.2)} ${sy(6.5)} Q${sx(0)} ${sy(-2.6)} ${sx(6.2)} ${sy(6.5)} Q${sx(0)} ${sy(1.6)} ${sx(-6.2)} ${sy(6.5)} Z" fill="${P.hair}"/>`; break;
-      case "afro": head += `<path d="M${sx(-7)} ${sy(8)} C${sx(-8.4)} ${sy(-3.4)} ${sx(8.4)} ${sy(-3.4)} ${sx(7)} ${sy(8)} C${sx(5)} ${sy(3.2)} ${sx(-5)} ${sy(3.2)} ${sx(-7)} ${sy(8)} Z" fill="${P.hair}"/>`; break;
-      case "curly": head += cap(3.6) + [[-4, 0], [0, -1.6], [4, 0]].map(([a, b]) => `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(2.6)}" fill="${P.hair}"/>`).join(""); break;
-      case "bun": head += cap(3.4) + `<circle cx="${sx(0)}" cy="${sy(-2.6)}" r="${su(3)}" fill="${P.hair}"/>`; break;
-      case "hijab": head += `<path d="M${sx(-6.8)} ${sy(9)} Q${sx(-7)} ${sy(-1.4)} ${sx(0)} ${sy(-1.4)} Q${sx(7)} ${sy(-1.4)} ${sx(6.8)} ${sy(9)} Q${sx(6.4)} ${sy(2.6)} ${sx(0)} ${sy(2.6)} Q${sx(-6.4)} ${sy(2.6)} ${sx(-6.8)} ${sy(9)} Z" fill="${P.hair}"/><path d="M${sx(-6.6)} ${sy(9)} Q${sx(-6.4)} ${sy(15.6)} ${sx(0)} ${sy(16.4)} Q${sx(6.4)} ${sy(15.6)} ${sx(6.6)} ${sy(9)} L${sx(8)} ${sy(15)} Q${sx(0)} ${sy(21)} ${sx(-8)} ${sy(15)} Z" fill="${P.hair}"/>`; break;
+      case "afro": head += bumps([[-6, 4.4], [-5, 1], [-2.2, -.8], [1.2, -1.2], [4.4, .2], [6.2, 3.4]], 2.4) + `<path d="M${sx(-6.6)} ${sy(7)} C${sx(-7.4)} ${sy(-1)} ${sx(7.4)} ${sy(-1)} ${sx(6.6)} ${sy(7)} C${sx(4.6)} ${sy(3.6)} ${sx(-4.6)} ${sy(3.6)} ${sx(-6.6)} ${sy(7)} Z" fill="${P.hair}"/>`; break;
+      case "curlytop": head += bumps([[-5.6, 4.6], [-4.6, 1.2], [-1.8, -.6], [1.4, -.8], [4.4, .8], [5.8, 4]], 2.2) + `<path d="M${sx(-6.2)} ${sy(6.4)} C${sx(-6.8)} ${sy(.2)} ${sx(6.8)} ${sy(.2)} ${sx(6.2)} ${sy(6.4)} C${sx(4)} ${sy(3.6)} ${sx(-4)} ${sy(3.6)} ${sx(-6.2)} ${sy(6.4)} Z" fill="${P.hair}"/>`; break;
+      case "curly": head += cap(3.6) + bumps([[-4, 0], [0, -1.6], [4, 0]], 2.6); break;
+      case "bun": head += cap(3.4); break;
+      case "messy": head += cap(3.4) + `<path d="M${sx(-4.6)} ${sy(1.6)} Q${sx(-8)} ${sy(-.6)} ${sx(-10.6)} ${sy(.4)} Q${sx(-7)} ${sy(-3.2)} ${sx(-2)} ${sy(-2)} Q${sx(1)} ${sy(-4.6)} ${sx(4.6)} ${sy(-2.6)} Q${sx(2.6)} ${sy(-1.6)} ${sx(2.4)} ${sy(.6)} Z" fill="${P.hair}"${olh}/>`; break;
+      case "capback": head += cap(3.4); if (!opt.cap) head += `<path d="M${sx(-6.8)} ${sy(4.6)} Q${sx(-7)} ${sy(-2.6)} ${sx(0)} ${sy(-2.6)} Q${sx(7)} ${sy(-2.6)} ${sx(6.8)} ${sy(4.6)} Q${sx(0)} ${sy(2.4)} ${sx(-6.8)} ${sy(4.6)} Z" fill="${P.hat}"${olh}/><path d="M${sx(-4.6)} ${sy(-1.6)} L${sx(-11.6)} ${sy(-5.4)} Q${sx(-12.4)} ${sy(-3.6)} ${sx(-11)} ${sy(-2.4)} L${sx(-5.4)} ${sy(1)} Z" fill="${P.hat}"${olh}/>`; break;
+      case "hijab": head += `<path d="M${sx(-6.8)} ${sy(9)} Q${sx(-7)} ${sy(-1.4)} ${sx(0)} ${sy(-1.4)} Q${sx(7)} ${sy(-1.4)} ${sx(6.8)} ${sy(9)} Q${sx(6.4)} ${sy(2.6)} ${sx(0)} ${sy(2.6)} Q${sx(-6.4)} ${sy(2.6)} ${sx(-6.8)} ${sy(9)} Z" fill="${P.hair}"${olh}/><path d="M${sx(-6.6)} ${sy(9)} Q${sx(-6.4)} ${sy(15.6)} ${sx(0)} ${sy(16.4)} Q${sx(6.4)} ${sy(15.6)} ${sx(6.6)} ${sy(9)} L${sx(8)} ${sy(15)} Q${sx(0)} ${sy(21)} ${sx(-8)} ${sy(15)} Z" fill="${P.hair}"${olh}/>`; break;
     }
-    if (P.style === "bob") head += `<path d="M${sx(-6.6)} ${sy(6)} L${sx(-7.4)} ${sy(14)} L${sx(-5)} ${sy(14)} Z M${sx(6.6)} ${sy(6)} L${sx(7.4)} ${sy(14)} L${sx(5)} ${sy(14)} Z" fill="${P.hair}"/>`;
     if (P.style === "long") head += `<path d="M${sx(-6.6)} ${sy(6)} L${sx(-7.6)} ${sy(20)} L${sx(-5.4)} ${sy(20)} Z M${sx(6.6)} ${sy(6)} L${sx(7.6)} ${sy(20)} L${sx(5.4)} ${sy(20)} Z" fill="${P.hair}"/>`;
     if (P.style === "straight") head += `<path d="M${sx(-6.6)} ${sy(6)} L${sx(-6.8)} ${sy(11)} L${sx(-5.4)} ${sy(8)} Z M${sx(6.6)} ${sy(6)} L${sx(6.8)} ${sy(11)} L${sx(5.4)} ${sy(8)} Z" fill="${P.hair}"/>`;
     if (opt.cap) {
-      const d = opt.flip ? -1 : 1;
-      front += `<g${opt.cap === "g" ? ' opacity=".25"' : ""}><path d="M${sx(-7)} ${sy(5.4)} Q${sx(-7.4)} ${sy(-3.6)} ${sx(0)} ${sy(-3.6)} Q${sx(7.4)} ${sy(-3.6)} ${sx(7)} ${sy(5.4)} Z" fill="#1e88e5"/><path d="M${sx(4)} ${sy(4.2)} L${sx(13)} ${sy(5.2)} Q${sx(13.4)} ${sy(6.6)} ${sx(11.6)} ${sy(6.8)} L${sx(4)} ${sy(6.4)} Z" fill="#1565c0"/><circle cx="${sx(0)}" cy="${sy(-3.4)}" r="${su(.9)}" fill="#1565c0"/></g>`;
+      front += `<g${opt.cap === "g" ? ' opacity=".25"' : ""}><path d="M${sx(-7)} ${sy(5.4)} Q${sx(-7.4)} ${sy(-3.6)} ${sx(0)} ${sy(-3.6)} Q${sx(7.4)} ${sy(-3.6)} ${sx(7)} ${sy(5.4)} Z" fill="#1e88e5"${olh}/><path d="M${sx(4)} ${sy(4.2)} L${sx(13)} ${sy(5.2)} Q${sx(13.4)} ${sy(6.6)} ${sx(11.6)} ${sy(6.8)} L${sx(4)} ${sy(6.4)} Z" fill="#1565c0"${olh}/><circle cx="${sx(0)}" cy="${sy(-3.4)}" r="${su(.9)}" fill="#1565c0"/></g>`;
     }
     const hs = `transform="translate(${X0} ${sy(15)}) scale(1.45) translate(${-X0} ${-sy(15)})"`;
     return `<g${opt.ghost ? ' opacity=".25"' : ""}><g ${hs}>${back}</g>${body}<g ${hs}>${head}${front}</g></g>`;
@@ -472,6 +507,7 @@
         <h1>Picture Steps</h1>
         <p>Engelska genom bilder, steg för steg. Titta på bilden, lyssna på meningen och säg den själv. Varje lektion bygger på den förra.</p>
       </section>
+      <figure class="hero-pic"><img src="elever.webp" width="1400" height="447" alt="Tio elever med ryggsäckar och böcker står på rad." decoding="async"></figure>
       ${ll ? `<a class="continue" href="#/lektion/${ll.id}/${Math.min(last.i || 0, ll.frames.length - 1) + 1}"><span class="c-emoji" aria-hidden="true">${ll.icon}</span><span class="c-txt"><small>Fortsätt där du var</small><strong lang="en">${esc(ll.title)}</strong><span>${esc(ll.part.title)} · lektion ${ll.num}</span></span><span class="c-go" aria-hidden="true">›</span></a>` : ""}
       <div class="parts">${PARTS.map(card).join("")}</div>
       <h2 class="section-title">Fler engelskappar</h2>

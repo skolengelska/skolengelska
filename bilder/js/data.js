@@ -5,6 +5,7 @@
               flaggor: c = y är mitten, f = spegelvänd, g = spöke (där något var förut), o = gammal (grå), r30 = vrid 30°
      Personer: ansikts-emoji (👧 👦 👨 👩 …) och 🧍-emoji ritas om som egna figurer (se PEOPLE i app.js).
               "@sam 40 90 56 full" = figuren Sam, hel kropp med fötterna på y (utan full: halvbild).
+              Barnen (samma tio som på bilden elever.webp): leo, amira, yuki, sam, ella, kenji, zara, theo, ana, noah.
               Flaggor: R:x,y / L:x,y = handen till punkten, P:x,y = peka mot punkten, cap = keps på huvudet,
               capg = spökkeps, f = spegelvänd.
      Former:  #floor            golv med horisont
@@ -489,7 +490,7 @@ const PARTS = [
           { t: "Where do you come from? I come from Brazil.", p: "@ana 30 86 34 ;🇧🇷 74 70 22;#label 30 94 Ana" },
           { t: "When were you born? I was born in 2012.", p: "👶 28 82 30;#card 72 50 8 2012" },
           { t: "How old are you? I am fourteen.", p: "@ana 30 86 34 ;#card 72 50 9 14;🎂 72 90 14" },
-          { t: "Have you got any brothers or sisters? Yes, I have one brother.", p: "@ana 30 82 28 ;@theo 66 82 28 ;#label 66 92 brother" },
+          { t: "Have you got any brothers or sisters? Yes, I have one brother.", p: "@ana 30 82 28 ;@theo 66 82 28 ;#label 88 60 brother" },
           { t: "What do you do? I am a student.", p: "🧑‍🎓 30 86 34;🎒 70 84 20;📚 86 84 14" }
         ]
       },

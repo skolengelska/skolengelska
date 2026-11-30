@@ -656,3 +656,7 @@ a.tab { text-decoration: none; }
 /* Ordlista */
 .words-table { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 600px) { .words-table { grid-template-columns: 1fr; } }
+
+/* Elevgruppen överst på startsidan (egen bild, svart bakgrund) */
+.hero-pic { margin: 0 0 22px; }
+.hero-pic img { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; border-radius: 18px; background: #000; }
