@@ -130,6 +130,100 @@ const OWN_DECKS = [
     ]
   },
   {
+    id: "jobb", group: "Jobb och samhälle", sv: "Jobb och arbete", en: "Work and jobs", icon: "💼",
+    items: [
+      ["job", "jobb, anställning", "She's got a new job at the hospital."],
+      ["colleague", "kollega", "My colleagues are really friendly."],
+      ["boss", "chef", "I need to ask my boss first."],
+      ["salary", "lön (månadslön)", "The salary is paid on the 25th."],
+      ["full-time", "heltid", "I work full-time."],
+      ["part-time", "deltid", "He works part-time in a shop."],
+      ["apply for a job", "söka ett jobb", "I've applied for three jobs this week."],
+      ["a job interview", "en anställningsintervju", "I have a job interview on Thursday."],
+      ["CV", "cv", "Please send your CV and a cover letter."],
+      ["experience", "erfarenhet", "Do you have any experience of teaching?"],
+      ["a deadline", "en deadline, sista dag", "The deadline is on Friday."],
+      ["a meeting", "ett möte", "I'm in a meeting until three."],
+      ["work from home", "jobba hemifrån", "I work from home on Mondays."],
+      ["be on sick leave", "vara sjukskriven", "She's on sick leave this week."],
+      ["parental leave", "föräldraledighet", "He's on parental leave until June."],
+      ["quit", "säga upp sig", "He quit his job to start a business."],
+      ["get promoted", "bli befordrad", "She got promoted last year."],
+      ["unemployed", "arbetslös", "He's been unemployed for six months."],
+      ["a trade union", "ett fackförbund", "Most teachers are members of a trade union."],
+      ["I'm snowed under.", "Jag har jättemycket att göra.", "Can we talk tomorrow? I'm snowed under today."]
+    ]
+  },
+  {
+    id: "ekonomi", group: "Jobb och samhälle", sv: "Ekonomi och pengar", en: "Money and the economy", icon: "💰",
+    items: [
+      ["income", "inkomst", "Their income has gone up this year."],
+      ["tax", "skatt", "How much tax do you pay?"],
+      ["rent", "hyra", "The rent is due at the end of the month."],
+      ["a mortgage", "ett bolån", "We took out a mortgage to buy the flat."],
+      ["interest rate", "ränta", "Interest rates went up again."],
+      ["savings", "sparpengar", "We used our savings for the trip."],
+      ["save money", "spara pengar", "I'm trying to save money for a new car."],
+      ["afford", "ha råd med", "We can't afford a holiday this year."],
+      ["expensive", "dyr", "Food is getting more expensive."],
+      ["a budget", "en budget", "We need to stick to our budget."],
+      ["inflation", "inflation", "Inflation is the highest in years."],
+      ["the cost of living", "levnadskostnaderna", "The cost of living has risen sharply."],
+      ["a loan", "ett lån", "I applied for a loan from the bank."],
+      ["debt", "skuld", "Many students are in debt."],
+      ["a pension", "en pension", "When can you get your pension?"],
+      ["the stock market", "aktiemarknaden", "The stock market fell today."],
+      ["a recession", "en lågkonjunktur", "Experts fear a recession next year."],
+      ["value for money", "prisvärt", "The hotel was good value for money."]
+    ]
+  },
+  {
+    id: "demokrati", group: "Jobb och samhälle", sv: "Demokrati och politik", en: "Democracy and politics", icon: "🗳️",
+    items: [
+      ["democracy", "demokrati", "Free elections are important in a democracy."],
+      ["an election", "ett val", "The next general election is in September."],
+      ["vote", "rösta", "You can vote from the age of eighteen."],
+      ["the right to vote", "rösträtt", "Women got the right to vote in 1919 in Sweden."],
+      ["a political party", "ett politiskt parti", "Which party do you support?"],
+      ["the government", "regeringen", "The government wants to lower taxes."],
+      ["parliament", "riksdag, parlament", "The law was passed by parliament."],
+      ["the Prime Minister", "statsministern", "The Prime Minister gave a speech."],
+      ["the opposition", "oppositionen", "The opposition criticised the plan."],
+      ["a law", "en lag", "There's a new law about phones in schools."],
+      ["freedom of speech", "yttrandefrihet", "Freedom of speech is a basic right."],
+      ["human rights", "mänskliga rättigheter", "We discussed human rights in class."],
+      ["a debate", "en debatt", "Did you watch the debate last night?"],
+      ["a referendum", "en folkomröstning", "The country held a referendum."],
+      ["the municipality", "kommunen", "Schools are run by the municipality."],
+      ["a decision", "ett beslut", "The decision was made last week."],
+      ["campaign", "kampanj; driva kampanj", "The parties are campaigning all over the country."],
+      ["equality", "jämlikhet, jämställdhet", "Equality between men and women is important."]
+    ]
+  },
+  {
+    id: "samhalle", group: "Jobb och samhälle", sv: "Samhälle", en: "Society", icon: "🏛️",
+    items: [
+      ["society", "samhälle", "Technology has changed society."],
+      ["citizen", "medborgare", "She became a British citizen last year."],
+      ["healthcare", "sjukvård", "Healthcare is free for children."],
+      ["education", "utbildning", "Education is the key to a good future."],
+      ["public transport", "kollektivtrafik", "I use public transport every day."],
+      ["the police", "polisen", "The police are investigating the case."],
+      ["crime", "brottslighet, brott", "Crime has gone down in the area."],
+      ["immigration", "invandring", "Immigration was a big topic in the election."],
+      ["integration", "integration", "Language is important for integration."],
+      ["the environment", "miljön", "We need to protect the environment."],
+      ["housing", "bostäder", "There's a shortage of housing in big cities."],
+      ["welfare", "välfärd", "Sweden is known for its welfare system."],
+      ["a volunteer", "en volontär", "She works as a volunteer at the library."],
+      ["community", "gemenskap, lokalsamhälle", "There's a strong sense of community here."],
+      ["diversity", "mångfald", "Our school celebrates diversity."],
+      ["sustainable", "hållbar", "We want a more sustainable way of living."],
+      ["the authorities", "myndigheterna", "Contact the authorities if you have questions."],
+      ["social services", "socialtjänsten", "The family got help from social services."]
+    ]
+  },
+  {
     id: "vardagsuttryck", group: "Uttryck", sv: "Vardagsuttryck", en: "Everyday expressions", icon: "💬",
     items: [
       ["It's up to you.", "Du bestämmer.", "Pizza or pasta? It's up to you."],

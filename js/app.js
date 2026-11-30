@@ -264,7 +264,7 @@
         <a class="theme-row" href="#/ord"><span class="t-emoji" aria-hidden="true">📚</span><span class="t-txt"><strong>Ord</strong><span class="t-en">Skolord och matteord med uttal</span></span><span class="chev" aria-hidden="true">›</span></a>
         <a class="theme-row" href="#/grammatik"><span class="t-emoji" aria-hidden="true">🧩</span><span class="t-txt"><strong>Grammatik</strong><span class="t-en">Korta regler och övningar</span></span><span class="chev" aria-hidden="true">›</span></a>
         <a class="theme-row" href="#/trana"><span class="t-emoji" aria-hidden="true">✏️</span><span class="t-txt"><strong>Träna</strong><span class="t-en">Matcha, välj, bygg och skriv</span></span><span class="chev" aria-hidden="true">›</span></a>
-        <a class="theme-row" href="glosor/"><span class="t-emoji" aria-hidden="true">🃏</span><span class="t-txt"><strong>Word Bank</strong><span class="t-en">Glosor och uttryck: musik, tv, sport, nyheter och mer</span></span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="theme-row" href="glosor/"><span class="t-emoji" aria-hidden="true">🃏</span><span class="t-txt"><strong>Word Bank</strong><span class="t-en">Glosor och uttryck: musik, tv, sport, jobb, samhälle och mer</span></span><span class="chev" aria-hidden="true">›</span></a>
         <a class="theme-row" href="resa/"><span class="t-emoji" aria-hidden="true">✈️</span><span class="t-txt"><strong>Out and About</strong><span class="t-en">Systerappen: engelska för resan och vardagen</span></span><span class="chev" aria-hidden="true">›</span></a>
       </div>
       <details class="howto">
