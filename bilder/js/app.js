@@ -304,22 +304,23 @@
     }
     // armar som ärmar med vantliknande händer
     const arm = (side, target, point) => {
-      const shx = side * 8.2, shy = 22.6;
+      const shx = side * 8.2, shy = 22.6, AL = 27, half = AL / 2;
       let hx = side * 11.8, hy = 46.4, ex = side * 11.6, ey = 34;
       if (target) {
         let tx = ((target[0] * 1.6) - X0) / u * fl, ty = (target[1] - top) / u;
-        const dx = tx - shx, dy = ty - shy, d = Math.hypot(dx, dy) || 1, AL = 27;
-        if (d > AL) { tx = shx + dx / d * AL; ty = shy + dy / d * AL; }
+        let dx = tx - shx, dy = ty - shy, d = Math.hypot(dx, dy) || 1;
+        if (d > AL) { tx = shx + dx / d * AL; ty = shy + dy / d * AL; dx = tx - shx; dy = ty - shy; d = AL; }
         hx = tx; hy = ty;
-        const dd = Math.min(d, AL);
-        const bend = Math.sqrt(Math.max(0, (AL / 2) ** 2 - (dd / 2) ** 2));
-        ex = (shx + hx) / 2 + (-dy / d) * bend * side * (dy < 0 ? -1 : 1) * .6; ey = (shy + hy) / 2 + Math.abs(dx / d) * bend * .6;
+        // armbågen: av två möjliga lägen väljs det som ligger lägst och längst ut (naturlig böj)
+        const h = Math.sqrt(Math.max(0, half * half - (d / 2) ** 2)), mx = shx + dx / 2, my = shy + dy / 2, px = -dy / d, py = dx / d;
+        const c1 = [mx + px * h, my + py * h], c2 = [mx - px * h, my - py * h];
+        const score = (c) => c[1] + side * c[0] * .8;
+        [ex, ey] = score(c1) >= score(c2) ? c1 : c2;
       }
-      const a = Math.atan2(hy - ey, hx - ex), wx = hx - Math.cos(a) * 2.6, wy = hy - Math.sin(a) * 2.6;
-      let s = "";
+      const a = Math.atan2(hy - ey, hx - ex), wx = hx - Math.cos(a) * 2.4, wy = hy - Math.sin(a) * 2.4;
+      let s = tube(`${sx(shx)},${sy(shy)} ${sx(ex)},${sy(ey)} ${sx(wx)},${sy(wy)}`, 4.4);
       if (point) s += tube(`${sx(hx)},${sy(hy)} ${sx(hx + Math.cos(a) * 4.6)},${sy(hy + Math.sin(a) * 4.6)}`, 1.4);
-      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.5)}"${F}${L}/>`;
-      s += tube(`${sx(shx)},${sy(shy)} ${sx(ex)},${sy(ey)} ${sx(wx)},${sy(wy)}`, 4.4);
+      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.4)}"${F}${L}/>`;
       s += `<line x1="${sx(wx - Math.sin(a) * 2.4)}" y1="${sy(wy + Math.cos(a) * 2.4)}" x2="${sx(wx + Math.sin(a) * 2.4)}" y2="${sy(wy - Math.cos(a) * 2.4)}"${L}/>`;
       return s;
     };
