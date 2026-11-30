@@ -5,7 +5,7 @@
               flaggor: c = y är mitten, f = spegelvänd, g = spöke (där något var förut), o = gammal (grå), r30 = vrid 30°
      Personer: ansikts-emoji (👧 👦 👨 👩 …) och 🧍-emoji ritas om som egna figurer (se PEOPLE i app.js).
               "@sam 40 90 56 full" = figuren Sam, hel kropp med fötterna på y (utan full: halvbild).
-              Barnen (samma tio som på bilden elever.webp): leo, amira, yuki, sam, ella, kenji, zara, theo, ana, noah.
+              Barnen: leo, amira, yuki, sam, ella, kenji, zara, theo, ana, noah.
               Flaggor: R:x,y / L:x,y = handen till punkten, P:x,y = peka mot punkten, cap = keps på huvudet,
               capg = spökkeps, f = spegelvänd.
      Former:  #floor            golv med horisont
