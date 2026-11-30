@@ -515,3 +515,4 @@ a.tab { text-decoration: none; }
 .btn.grade.ok { background: var(--ok); color: #fff; }
 .btn.grade.bad { background: var(--bad-soft); color: var(--bad-ink); }
 .btn.danger { color: var(--bad); }
+.theme-list + p.center { margin-top: 18px; }
