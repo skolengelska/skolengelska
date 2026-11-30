@@ -258,6 +258,27 @@
     } catch (e) { /* utan nät eller fil: de egna listorna fungerar ändå */ }
   }
 
+  /* Picture Steps: orden från varje lektion blir en lista, med en mening ur lektionen som exempel */
+  async function loadPictures(url) {
+    try {
+      const res = await fetch(url, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const code = await res.text();
+      const parts = new Function(code + "\n;return typeof PARTS !== 'undefined' ? PARTS : [];")();
+      const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      parts.forEach((p) => (p.lessons || []).forEach((l) => addDeck(`Picture Steps: ${p.title}`, {
+        id: `ps-${l.id}`, sv: l.sv, en: l.title, icon: l.icon,
+        items: (l.words || []).map((w) => {
+          const head = w[0].replace(/^(a|an|the)\s+/i, "").split(/[ ,]/)[0];
+          const re = new RegExp(`\\b${reEsc(head)}`, "i");
+          const full = new RegExp(`\\b${reEsc(w[0])}\\b`, "i");
+          const f = l.frames.find((x) => full.test(x.t)) || l.frames.find((x) => re.test(x.t));
+          return { en: w[0], sv: w[1], ex: f ? f.t : undefined };
+        })
+      })));
+    } catch (e) { /* utan nät eller fil: de andra listorna fungerar ändå */ }
+  }
+
   /* ---------- Repetition (Leitner-lådor) ----------
      Låda 0 = ny. Rätt svar flyttar ordet en låda upp och skjuter fram nästa repetition.
      Fel svar skickar tillbaka ordet till låda 1, och det kommer igen redan idag. */
@@ -341,7 +362,7 @@
 
   function pageLists() {
     app.innerHTML = `
-      ${pageHead("Listor", "Egna uttryck, plus alla fraser och ord från School Talk och Out and About.")}
+      ${pageHead("Listor", "Egna uttryck, plus alla fraser och ord från School Talk, Out and About och Picture Steps.")}
       ${GROUPS.map((g) => `<h2 class="section-title">${esc(g.title)}</h2><div class="theme-list">${g.decks.map(deckRow).join("")}</div>`).join("")}`;
   }
 
@@ -592,6 +613,7 @@
   app.innerHTML = `<p class="muted center">Hämtar ord …</p>`;
   Promise.all([
     loadSister("st", "School Talk", "../js/data.js"),
-    loadSister("oa", "Out and About", "../resa/js/data.js")
+    loadSister("oa", "Out and About", "../resa/js/data.js"),
+    loadPictures("../bilder/js/data.js")
   ]).then(route);
 })();
