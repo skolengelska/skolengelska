@@ -250,27 +250,27 @@
      Emoji-personer i scenraderna ritas om som figurer. Ansikts-emoji (👧 👦 👨 …) blir en halvbild
      med huvudet där emojin satt, helkropps-emoji (🧍‍♀️ …) blir en hel figur.
      Extra flaggor: R:x,y eller L:x,y = handen till en punkt, P:x,y = peka mot en punkt. */
-  /* Figurerna ritas som enkla tuschteckningar: svarta linjer på vitt.
-     Barnen skiljs åt med frisyr, glasögon, klänning eller byxor. */
+  /* Figurerna ritas som tuschteckningar med tjocka konturer: runda huvuden, tröjor med ärmar,
+     vida byxor eller kjol. Barnen skiljs åt med frisyr, keps, glasögon och kläder. */
   const PAPER = "#ffffff";
   const PEOPLE = {
-    ella:   { hair: "long",  fill: PAPER, dress: true },
-    sam:    { hair: "curls", fill: INK },
-    ana:    { hair: "pony",  fill: INK, dress: true },
-    leo:    { hair: "short", fill: PAPER },
-    kenji:  { hair: "straight", fill: INK },
-    yuki:   { hair: "bob",   fill: INK, dress: true },
-    theo:   { hair: "curls", fill: PAPER },
-    zara:   { hair: "bun",   fill: INK, dress: true },
-    noah:   { hair: "messy", fill: INK, glasses: true },
-    man:    { hair: "short", fill: INK, beard: true, adult: true },
-    man2:   { hair: "buzz",  fill: INK, adult: true, tie: true },
-    man3:   { hair: "short", fill: PAPER, adult: true, glasses: true },
-    man4:   { hair: "curls", fill: PAPER, adult: true },
-    woman:  { hair: "long",  fill: INK, dress: true, adult: true },
-    woman2: { hair: "curls", fill: INK, dress: true, adult: true, long: true },
-    woman3: { hair: "bob",   fill: PAPER, dress: true, adult: true },
-    teacher:{ hair: "bun",   fill: INK, dress: true, adult: true, glasses: true }
+    ella:   { hair: "wavy",  girl: true, rings: true },
+    sam:    { hair: "curls", hairFill: INK },
+    ana:    { hair: "bun",   girl: true, skirt: true },
+    leo:    { hair: "curly" },
+    kenji:  { hair: "capback", hood: true },
+    yuki:   { hair: "bob",   girl: true },
+    theo:   { hair: "short" },
+    zara:   { hair: "pony",  girl: true, skirt: true, rings: true },
+    noah:   { hair: "messy", glasses: true, hood: true },
+    man:    { hair: "short", beard: true, adult: true },
+    man2:   { hair: "buzz",  hairFill: INK, adult: true, tie: true },
+    man3:   { hair: "short", adult: true, glasses: true },
+    man4:   { hair: "curls", hairFill: INK, adult: true },
+    woman:  { hair: "long",  girl: true, skirt: true, adult: true },
+    woman2: { hair: "curly", hairFill: INK, girl: true, skirt: true, adult: true, rings: true },
+    woman3: { hair: "bob",   girl: true, adult: true },
+    teacher:{ hair: "bun",   girl: true, skirt: true, adult: true, glasses: true }
   };
   // emoji → [figur, halvbild (b) eller hel (f)]
   const EMOJI_PEOPLE = {
@@ -287,72 +287,85 @@
     const P = PEOPLE[name] || PEOPLE.ella;
     const fl = opt.flip ? -1 : 1;
     const sx = (v) => +(X0 + v * u * fl).toFixed(2), sy = (v) => +(top + v * u).toFixed(2), su = (v) => +(v * u).toFixed(2);
-    const W = Math.max(su(1.25), .5), Wh = Math.max(su(.9), .36); // linjebredd (kropp, huvud som skalas upp)
+    const W = Math.max(su(1.6), .6), Wh = Math.max(su(1.1), .42); // linjebredd (kropp, huvud som skalas upp)
     const ln = (w) => ` stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-    const L = ln(W), Lh = ln(Wh);
+    const L = ln(W), Lh = ln(Wh), F = ` fill="${PAPER}"`;
+    const tube = (pts, w) => `<polyline points="${pts}" fill="none"${ln(su(w) + 2 * W)}/><polyline points="${pts}" fill="none" stroke="${PAPER}" stroke-width="${su(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
     let back = "", body = "", head = "", front = "";
-    // ben (streck) och skor
-    const hip = P.dress ? 62 : 49;
-    body += `<path d="M${sx(-3.6)} ${sy(hip)} L${sx(-4.6)} ${sy(94.6)} M${sx(3.6)} ${sy(hip)} L${sx(4.6)} ${sy(94.6)}" fill="none"${L}/>`;
-    body += `<path d="M${sx(-4.6)} ${sy(95.4)} L${sx(-9.6)} ${sy(95.4)} M${sx(4.6)} ${sy(95.4)} L${sx(9.6)} ${sy(95.4)}"${ln(W * 1.8)}/>`;
-    // armar
+    // ben, byxor eller kjol, skor
+    const shoes = [-1, 1].map((s) => `<path d="M${sx(s * 1.4)} ${sy(97.2)} Q${sx(s * 1.2)} ${sy(93.2)} ${sx(s * 5.6)} ${sy(93.4)} Q${sx(s * 10.2)} ${sy(93.6)} ${sx(s * 10)} ${sy(97.2)} Z"${F}${L}/>`).join("");
+    if (P.skirt) {
+      body += tube(`${sx(-3.6)},${sy(60)} ${sx(-4.4)},${sy(93)}`, 2.4) + tube(`${sx(3.6)},${sy(60)} ${sx(4.4)},${sy(93)}`, 2.4);
+      body += shoes;
+      body += `<path d="M${sx(-8.6)} ${sy(44)} L${sx(8.6)} ${sy(44)} L${sx(13.4)} ${sy(68)} L${sx(-13.4)} ${sy(68)} Z"${F}${L}/>`;
+    } else {
+      body += shoes;
+      body += `<path d="M${sx(-8.8)} ${sy(47)} L${sx(-9.8)} ${sy(93.4)} L${sx(-1)} ${sy(93.4)} L${sx(0)} ${sy(63)} L${sx(1)} ${sy(93.4)} L${sx(9.8)} ${sy(93.4)} L${sx(8.8)} ${sy(47)} Z"${F}${L}/>`;
+    }
+    // armar som ärmar med vantliknande händer
     const arm = (side, target, point) => {
-      const shx = side * 8.6, shy = 22;
-      let hx = side * 12, hy = 49, ex = side * 12, ey = 35.5;
+      const shx = side * 8.2, shy = 22.6;
+      let hx = side * 11.8, hy = 46.4, ex = side * 11.6, ey = 34;
       if (target) {
         let tx = ((target[0] * 1.6) - X0) / u * fl, ty = (target[1] - top) / u;
-        const dx = tx - shx, dy = ty - shy, d = Math.hypot(dx, dy) || 1, AL = 29;
+        const dx = tx - shx, dy = ty - shy, d = Math.hypot(dx, dy) || 1, AL = 27;
         if (d > AL) { tx = shx + dx / d * AL; ty = shy + dy / d * AL; }
         hx = tx; hy = ty;
         const dd = Math.min(d, AL);
         const bend = Math.sqrt(Math.max(0, (AL / 2) ** 2 - (dd / 2) ** 2));
         ex = (shx + hx) / 2 + (-dy / d) * bend * side * (dy < 0 ? -1 : 1) * .6; ey = (shy + hy) / 2 + Math.abs(dx / d) * bend * .6;
       }
-      let s = `<polyline points="${sx(shx)},${sy(shy)} ${sx(ex)},${sy(ey)} ${sx(hx)},${sy(hy)}" fill="none"${L}/>`;
-      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(1.9)}" fill="${PAPER}"${ln(W * .8)}/>`;
-      if (point) { const a = Math.atan2(hy - ey, hx - ex); s += `<line x1="${sx(hx + Math.cos(a) * 1.9)}" y1="${sy(hy + Math.sin(a) * 1.9)}" x2="${sx(hx + Math.cos(a) * 5.2)}" y2="${sy(hy + Math.sin(a) * 5.2)}"${ln(W * .9)}/>`; }
+      const a = Math.atan2(hy - ey, hx - ex), wx = hx - Math.cos(a) * 2.6, wy = hy - Math.sin(a) * 2.6;
+      let s = "";
+      if (point) s += tube(`${sx(hx)},${sy(hy)} ${sx(hx + Math.cos(a) * 4.6)},${sy(hy + Math.sin(a) * 4.6)}`, 1.4);
+      s += `<circle cx="${sx(hx)}" cy="${sy(hy)}" r="${su(2.5)}"${F}${L}/>`;
+      s += tube(`${sx(shx)},${sy(shy)} ${sx(ex)},${sy(ey)} ${sx(wx)},${sy(wy)}`, 4.4);
+      s += `<line x1="${sx(wx - Math.sin(a) * 2.4)}" y1="${sy(wy + Math.cos(a) * 2.4)}" x2="${sx(wx + Math.sin(a) * 2.4)}" y2="${sy(wy - Math.cos(a) * 2.4)}"${L}/>`;
       return s;
     };
-    // kropp: tröja eller klänning
-    const torso = P.dress
-      ? `<path d="M${sx(-7.6)} ${sy(19)} Q${sx(0)} ${sy(17.4)} ${sx(7.6)} ${sy(19)} L${sx(14)} ${sy(63)} L${sx(-14)} ${sy(63)} Z" fill="${PAPER}"${L}/>`
-      : `<path d="M${sx(-8.6)} ${sy(19)} Q${sx(0)} ${sy(17.4)} ${sx(8.6)} ${sy(19)} L${sx(8)} ${sy(50)} L${sx(-8)} ${sy(50)} Z" fill="${PAPER}"${L}/>`;
-    let deco = "";
-    if (P.dress) deco += `<path d="M${sx(-9)} ${sy(42)} L${sx(9)} ${sy(42)}" fill="none"${ln(W * .6)}/>`;
-    else deco += `<path d="M${sx(0)} ${sy(50)} L${sx(0)} ${sy(44)}" fill="none"${ln(W * .6)}/>`;
-    if (P.tie) deco += `<path d="M${sx(0)} ${sy(19)} L${sx(-1.3)} ${sy(23)} L${sx(0)} ${sy(33)} L${sx(1.3)} ${sy(23)} Z" fill="${INK}"/>`;
-    const neck = `<line x1="${sx(0)}" y1="${sy(13)}" x2="${sx(0)}" y2="${sy(18.4)}"${L}/>`;
     const armL = arm(-1, opt.L || (opt.P && opt.side === -1 ? opt.P : null), opt.side === -1 && !!opt.P);
     const armR = arm(1, opt.R || (opt.P && opt.side !== -1 ? opt.P : null), opt.side !== -1 && !!opt.P);
-    body += neck + armL + armR + torso + deco;
-    if (opt.bag) body += `<path d="M${sx(-5)} ${sy(18.6)} L${sx(-4.4)} ${sy(36)}M${sx(5)} ${sy(18.6)} L${sx(4.4)} ${sy(36)}" fill="none"${ln(W * .8)}/>`;
+    // hals och tröja
+    const neck = `<rect x="${Math.min(sx(-1.9), sx(1.9))}" y="${sy(12.6)}" width="${su(3.8)}" height="${su(6.6)}"${F}${L}/>`;
+    const hem = P.skirt ? 45 : 48.6;
+    let torso = `<path d="M${sx(-9.6)} ${sy(24)} Q${sx(-9.6)} ${sy(18.4)} ${sx(-3)} ${sy(18.2)} L${sx(3)} ${sy(18.2)} Q${sx(9.6)} ${sy(18.4)} ${sx(9.6)} ${sy(24)} L${sx(9.4)} ${sy(hem)} L${sx(-9.4)} ${sy(hem)} Z"${F}${L}/>`;
+    if (P.hood) torso += `<path d="M${sx(-5.6)} ${sy(18.6)} Q${sx(-6.4)} ${sy(15.4)} ${sx(-2.4)} ${sy(15.6)} L${sx(0)} ${sy(21.4)} L${sx(2.4)} ${sy(15.6)} Q${sx(6.4)} ${sy(15.4)} ${sx(5.6)} ${sy(18.6)}"${F}${L}/><path d="M${sx(-1.2)} ${sy(21.4)} L${sx(-1.4)} ${sy(28)} M${sx(1.2)} ${sy(21.4)} L${sx(1.4)} ${sy(28)}" fill="none"${ln(W * .7)}/><path d="M${sx(-6)} ${sy(hem)} L${sx(-5)} ${sy(39)} L${sx(5)} ${sy(39)} L${sx(6)} ${sy(hem)}" fill="none"${ln(W * .8)}/>`;
+    if (P.tie) torso += `<path d="M${sx(0)} ${sy(18.6)} L${sx(-1.4)} ${sy(22.6)} L${sx(0)} ${sy(33)} L${sx(1.4)} ${sy(22.6)} Z" fill="${INK}"/>`;
+    body += neck + torso + armL + armR;
+    if (opt.bag) body += `<path d="M${sx(-4.8)} ${sy(18.6)} L${sx(-4.2)} ${sy(36)}M${sx(4.8)} ${sy(18.6)} L${sx(4.2)} ${sy(36)}" fill="none"${ln(W * .9)}/>`;
     // hår bakom huvudet
-    const hf = P.fill;
-    if (P.hair === "long") back += `<path d="M${sx(-6.6)} ${sy(4)} Q${sx(-9.4)} ${sy(14)} ${sx(-8)} ${sy(21)} L${sx(-4)} ${sy(18)} L${sx(4)} ${sy(18)} L${sx(8)} ${sy(21)} Q${sx(9.4)} ${sy(14)} ${sx(6.6)} ${sy(4)} Z" fill="${hf}"${Lh}/>`;
-    if (P.hair === "pony") back += `<path d="M${sx(5.4)} ${sy(2)} Q${sx(11.6)} ${sy(3)} ${sx(10.4)} ${sy(13)} Q${sx(9)} ${sy(8)} ${sx(5.8)} ${sy(6)} Z" fill="${hf}"${Lh}/>`;
-    if (P.hair === "bun") back += `<circle cx="${sx(0)}" cy="${sy(-2.6)}" r="${su(2.8)}" fill="${hf}"${Lh}/>`;
-    if (P.hair === "curls" && P.long) [[-7, 10], [7, 10], [-7.4, 15], [7.4, 15]].forEach(([a, b]) => { back += `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(2.8)}" fill="${hf}"${Lh}/>`; });
+    const hf = P.hairFill || PAPER, HF = ` fill="${hf}"`;
+    if (P.hair === "wavy") back += `<path d="M${sx(-6)} ${sy(2)} Q${sx(-9.6)} ${sy(4)} ${sx(-8.4)} ${sy(8)} Q${sx(-10.4)} ${sy(11)} ${sx(-8.6)} ${sy(14)} Q${sx(-10.2)} ${sy(17.4)} ${sx(-7.4)} ${sy(19)} Q${sx(-5)} ${sy(18.6)} ${sx(-4.6)} ${sy(16)} L${sx(4.6)} ${sy(16)} Q${sx(5)} ${sy(18.6)} ${sx(7.4)} ${sy(19)} Q${sx(10.2)} ${sy(17.4)} ${sx(8.6)} ${sy(14)} Q${sx(10.4)} ${sy(11)} ${sx(8.4)} ${sy(8)} Q${sx(9.6)} ${sy(4)} ${sx(6)} ${sy(2)} Z"${HF}${Lh}/>`;
+    if (P.hair === "long") back += `<path d="M${sx(-6.4)} ${sy(3)} Q${sx(-8.8)} ${sy(12)} ${sx(-7.6)} ${sy(19)} L${sx(7.6)} ${sy(19)} Q${sx(8.8)} ${sy(12)} ${sx(6.4)} ${sy(3)} Z"${HF}${Lh}/>`;
+    if (P.hair === "bun") back += [[3.4, -3.6, 2.2], [5.6, -2, 1.9], [1.2, -4.4, 1.8], [4.6, -5.4, 1.7]].map(([a, b, r]) => `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(r)}"${HF}${Lh}/>`).join("");
+    if (P.hair === "pony") back += `<path d="M${sx(5)} ${sy(1.4)} Q${sx(11.4)} ${sy(2)} ${sx(10)} ${sy(13)} Q${sx(8.6)} ${sy(7.6)} ${sx(5.6)} ${sy(5.6)} Z"${HF}${Lh}/>`;
+    if (P.hair === "bob") back += `<path d="M${sx(-7.2)} ${sy(13)} L${sx(-7)} ${sy(4)} C${sx(-7)} ${sy(-2.4)} ${sx(7)} ${sy(-2.4)} ${sx(7)} ${sy(4)} L${sx(7.2)} ${sy(13)} Z"${HF}${Lh}/>`;
     // huvud och ansikte
-    head += `<ellipse cx="${sx(0)}" cy="${sy(7.6)}" rx="${su(6.2)}" ry="${su(6.8)}" fill="${PAPER}"${Lh}/>`;
-    head += `<circle cx="${sx(-2.3)}" cy="${sy(8.2)}" r="${su(.75)}" fill="${INK}"/><circle cx="${sx(2.3)}" cy="${sy(8.2)}" r="${su(.75)}" fill="${INK}"/>`;
-    head += `<path d="M${sx(-1.9)} ${sy(11)} Q${sx(0)} ${sy(12.8)} ${sx(1.9)} ${sy(11)}" fill="none"${ln(Wh * .8)}/>`;
-    if (P.glasses) head += `<circle cx="${sx(-2.3)}" cy="${sy(8.2)}" r="${su(1.8)}" fill="none"${ln(Wh * .6)}/><circle cx="${sx(2.3)}" cy="${sy(8.2)}" r="${su(1.8)}" fill="none"${ln(Wh * .6)}/><line x1="${sx(-.5)}" y1="${sy(8.2)}" x2="${sx(.5)}" y2="${sy(8.2)}"${ln(Wh * .6)}/>`;
-    if (P.beard) head += `<path d="M${sx(-5.8)} ${sy(8.6)} Q${sx(-5.4)} ${sy(15)} ${sx(0)} ${sy(15)} Q${sx(5.4)} ${sy(15)} ${sx(5.8)} ${sy(8.6)} Q${sx(4)} ${sy(13)} ${sx(0)} ${sy(13.2)} Q${sx(-4)} ${sy(13)} ${sx(-5.8)} ${sy(8.6)} Z" fill="${INK}"/>`;
+    head += `<ellipse cx="${sx(0)}" cy="${sy(7.4)}" rx="${su(6.1)}" ry="${su(6.4)}"${F}${Lh}/>`;
+    if (P.hair === "curls" || P.hair === "short" || P.hair === "buzz" || P.hair === "messy" || P.hair === "curly") head += `<path d="M${sx(-6)} ${sy(6.6)} q${su(-1.8) * fl} ${su(.4)} ${su(-1) * fl} ${su(2.4)} q${su(.4) * fl} ${su(.8)} ${su(1.3) * fl} ${su(.6)} M${sx(6)} ${sy(6.6)} q${su(1.8) * fl} ${su(.4)} ${su(1) * fl} ${su(2.4)} q${su(-.4) * fl} ${su(.8)} ${su(-1.3) * fl} ${su(.6)}"${F}${Lh}/>`;
+    head += `<circle cx="${sx(-2.2)}" cy="${sy(7.8)}" r="${su(.75)}" fill="${INK}"/><circle cx="${sx(2.2)}" cy="${sy(7.8)}" r="${su(.75)}" fill="${INK}"/>`;
+    head += `<path d="M${sx(-1.7)} ${sy(10.4)} Q${sx(0)} ${sy(12)} ${sx(1.7)} ${sy(10.4)}" fill="none"${ln(Wh * .85)}/>`;
+    if (P.glasses) head += `<circle cx="${sx(-2.3)}" cy="${sy(7.8)}" r="${su(1.8)}" fill="none"${ln(Wh * .7)}/><circle cx="${sx(2.3)}" cy="${sy(7.8)}" r="${su(1.8)}" fill="none"${ln(Wh * .7)}/><line x1="${sx(-.5)}" y1="${sy(7.8)}" x2="${sx(.5)}" y2="${sy(7.8)}"${ln(Wh * .7)}/>`;
+    if (P.beard) head += `<path d="M${sx(-5.8)} ${sy(8)} Q${sx(-5.4)} ${sy(14.4)} ${sx(0)} ${sy(14.4)} Q${sx(5.4)} ${sy(14.4)} ${sx(5.8)} ${sy(8)} Q${sx(4)} ${sy(12.6)} ${sx(0)} ${sy(12.8)} Q${sx(-4)} ${sy(12.6)} ${sx(-5.8)} ${sy(8)} Z" fill="${INK}"/>`;
+    if (P.rings) head += `<circle cx="${sx(-6.2)}" cy="${sy(10.4)}" r="${su(.9)}" fill="none"${ln(Wh * .6)}/><circle cx="${sx(6.2)}" cy="${sy(10.4)}" r="${su(.9)}" fill="none"${ln(Wh * .6)}/>`;
     // hår ovanpå
-    const capHair = (fringe) => `<path d="M${sx(-6.3)} ${sy(8.6)} C${sx(-7.4)} ${sy(-.6)} ${sx(-2)} ${sy(-1.6)} ${sx(0)} ${sy(-1.4)} C${sx(2)} ${sy(-1.6)} ${sx(7.4)} ${sy(-.6)} ${sx(6.3)} ${sy(8.6)} C${sx(5.6)} ${sy(4.6)} ${sx(3)} ${sy(fringe)} ${sx(0)} ${sy(fringe)} C${sx(-3)} ${sy(fringe)} ${sx(-5.6)} ${sy(4.6)} ${sx(-6.3)} ${sy(8.6)} Z" fill="${hf}"${Lh}/>`;
-    const bumps = (list, r) => list.map(([a, b]) => `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(r)}" fill="${hf}"${Lh}/>`).join("");
+    const capHair = (fringe, side) => `<path d="M${sx(-6.2)} ${sy(7.6)} C${sx(-7.4)} ${sy(-1)} ${sx(-2)} ${sy(-1.8)} ${sx(0)} ${sy(-1.6)} C${sx(2)} ${sy(-1.8)} ${sx(7.4)} ${sy(-1)} ${sx(6.2)} ${sy(7.6)} C${sx(5.4)} ${sy(4)} ${sx(side ? 1 : 3)} ${sy(fringe)} ${sx(side ? -1 : 0)} ${sy(side ? 1.4 : fringe)} C${sx(-3)} ${sy(fringe)} ${sx(-5.6)} ${sy(4)} ${sx(-6.2)} ${sy(7.6)} Z"${HF}${Lh}/>`;
+    const bumps = (list, r) => list.map(([a, b]) => `<circle cx="${sx(a)}" cy="${sy(b)}" r="${su(r)}"${HF}${Lh}/>`).join("");
     switch (P.hair) {
-      case "long": case "pony": case "straight": case "bun": head += capHair(3.6); break;
-      case "short": head += capHair(2.8); break;
-      case "messy": head += capHair(3.2) + `<path d="M${sx(-4)} ${sy(.6)} Q${sx(-7.6)} ${sy(-1.4)} ${sx(-9.4)} ${sy(-.4)} Q${sx(-6)} ${sy(-3)} ${sx(-1.6)} ${sy(-1.8)} Q${sx(1.4)} ${sy(-4)} ${sx(4.4)} ${sy(-2.2)} Q${sx(2.4)} ${sy(-1.2)} ${sx(2.2)} ${sy(.4)} Z" fill="${hf}"${Lh}/>`; break;
-      case "buzz": head += `<path d="M${sx(-6)} ${sy(5.6)} Q${sx(0)} ${sy(-2.4)} ${sx(6)} ${sy(5.6)} Q${sx(0)} ${sy(1.6)} ${sx(-6)} ${sy(5.6)} Z" fill="${hf}"${Lh}/>`; break;
-      case "bob": head += `<path d="M${sx(-6.6)} ${sy(12.6)} L${sx(-6.8)} ${sy(3.6)} C${sx(-7)} ${sy(-1.6)} ${sx(7)} ${sy(-1.6)} ${sx(6.8)} ${sy(3.6)} L${sx(6.6)} ${sy(12.6)} L${sx(5)} ${sy(12.6)} L${sx(5.2)} ${sy(4.4)} L${sx(-5.2)} ${sy(4.4)} L${sx(-5)} ${sy(12.6)} Z" fill="${hf}"${Lh}/>`; break;
-      case "curls": head += bumps([[-5.2, 4], [-4.4, .8], [-1.6, -.8], [1.6, -.8], [4.4, .8], [5.2, 4]], 2.1) + (hf === INK ? `<path d="M${sx(-5.6)} ${sy(5)} C${sx(-6)} ${sy(-.4)} ${sx(6)} ${sy(-.4)} ${sx(5.6)} ${sy(5)} Z" fill="${hf}"/>` : ""); break;
+      case "wavy": case "long": head += capHair(3.6, true); break;
+      case "pony": case "bun": head += capHair(3.2, true); break;
+      case "short": head += capHair(2.6); break;
+      case "messy": head += capHair(3) + `<path d="M${sx(-3.6)} ${sy(.2)} Q${sx(-7.4)} ${sy(-1.4)} ${sx(-9)} ${sy(-.4)} Q${sx(-5.6)} ${sy(-3.2)} ${sx(-1.2)} ${sy(-2)} Q${sx(1.6)} ${sy(-4)} ${sx(4.4)} ${sy(-2.4)} Q${sx(2.4)} ${sy(-1.2)} ${sx(2)} ${sy(.2)}"${HF}${Lh}/>`; break;
+      case "buzz": head += `<path d="M${sx(-5.9)} ${sy(5)} Q${sx(0)} ${sy(-2.6)} ${sx(5.9)} ${sy(5)} Q${sx(0)} ${sy(1.4)} ${sx(-5.9)} ${sy(5)} Z"${HF}${Lh}/>`; break;
+      case "bob": head += `<path d="M${sx(-6.4)} ${sy(5.4)} C${sx(-6.6)} ${sy(-1)} ${sx(6.6)} ${sy(-1)} ${sx(6.4)} ${sy(5.4)} L${sx(-6.4)} ${sy(5.4)} Z"${HF}${Lh}/><path d="M${sx(-3)} ${sy(5.2)} L${sx(-2.4)} ${sy(2.6)} M${sx(.4)} ${sy(5.2)} L${sx(.6)} ${sy(2.2)} M${sx(3.4)} ${sy(5.2)} L${sx(2.8)} ${sy(2.4)}" fill="none"${ln(Wh * .8)}/>`; break;
+      case "curls": head += bumps([[-5.4, 3.6], [-4.6, .6], [-2.2, -1], [.6, -1.4], [3.4, -.8], [5.4, 1.4], [5.6, 4]], 1.9) + (hf === INK ? `<path d="M${sx(-5.8)} ${sy(4.4)} C${sx(-6.2)} ${sy(-.6)} ${sx(6.2)} ${sy(-.6)} ${sx(5.8)} ${sy(4.4)} Z" fill="${hf}"/>` : ""); break;
+      case "curly": head += bumps([[-6.2, 5.4], [-5.8, 2.2], [-3.8, -.2], [-1, -1.4], [2, -1.2], [4.6, .2], [6.2, 2.8]], 2.2) + `<path d="M${sx(-5.4)} ${sy(5.6)} C${sx(-6)} ${sy(1)} ${sx(6)} ${sy(.4)} ${sx(5.8)} ${sy(4.4)} Q${sx(1)} ${sy(1.8)} ${sx(-5.4)} ${sy(5.6)} Z" fill="${hf}"/>`; break;
+      case "capback": if (!opt.cap) head += `<path d="M${sx(-6.4)} ${sy(5.4)} C${sx(-6.8)} ${sy(-2.6)} ${sx(6.8)} ${sy(-2.6)} ${sx(6.4)} ${sy(5.4)} Q${sx(0)} ${sy(3.4)} ${sx(-6.4)} ${sy(5.4)} Z"${F}${Lh}/><path d="M${sx(-4)} ${sy(-.4)} Q${sx(-11)} ${sy(-1.6)} ${sx(-11.4)} ${sy(1.8)} Q${sx(-10.6)} ${sy(4)} ${sx(-6.2)} ${sy(3.4)} Z"${F}${Lh}/><path d="M${sx(-2)} ${sy(4)} Q${sx(0)} ${sy(1.6)} ${sx(2)} ${sy(4)}" fill="none"${ln(Wh * .8)}/>`; else head += capHair(2.6); break;
     }
     if (opt.cap) {
-      front += `<g${opt.cap === "g" ? ' opacity=".25"' : ""}><path d="M${sx(-6.8)} ${sy(5)} Q${sx(-7.2)} ${sy(-3.4)} ${sx(0)} ${sy(-3.4)} Q${sx(7.2)} ${sy(-3.4)} ${sx(6.8)} ${sy(5)} Z" fill="#1e88e5"${Lh}/><path d="M${sx(4)} ${sy(4)} L${sx(12.6)} ${sy(5)} Q${sx(13)} ${sy(6.4)} ${sx(11.4)} ${sy(6.6)} L${sx(4)} ${sy(6.2)} Z" fill="#1565c0"${Lh}/></g>`;
+      front += `<g${opt.cap === "g" ? ' opacity=".25"' : ""}><path d="M${sx(-6.6)} ${sy(4.6)} Q${sx(-7)} ${sy(-3.6)} ${sx(0)} ${sy(-3.6)} Q${sx(7)} ${sy(-3.6)} ${sx(6.6)} ${sy(4.6)} Z" fill="#1e88e5"${Lh}/><path d="M${sx(4)} ${sy(3.6)} L${sx(12.6)} ${sy(4.6)} Q${sx(13)} ${sy(6)} ${sx(11.4)} ${sy(6.2)} L${sx(4)} ${sy(5.8)} Z" fill="#1565c0"${Lh}/></g>`;
     }
-    const hs = `transform="translate(${X0} ${sy(14)}) scale(1.4) translate(${-X0} ${-sy(14)})"`;
+    const hs = `transform="translate(${X0} ${sy(13.5)}) scale(1.55) translate(${-X0} ${-sy(13.5)})"`;
     return `<g${opt.ghost ? ' opacity=".25"' : ""}><g ${hs}>${back}</g>${body}<g ${hs}>${head}${front}</g></g>`;
   }
   /* Ritar en person. b = halvbild placerad som en ansikts-emoji, f = hel figur som står på y. */
@@ -428,7 +441,7 @@
           let who = k[0] === "@" ? [k.slice(1), flags.includes("full") ? "f" : "b"] : EMOJI_PEOPLE[k];
           if (who) {
             let name = who[0];
-            if (k[0] !== "@" && used.has(name)) { const me = PEOPLE[name] || {}, pool = (ALT[name] || []).concat((me.adult ? ADULTS : KIDS).filter((a) => !!PEOPLE[a].dress === !!me.dress)); name = pool.find((a) => !used.has(a)) || name; }
+            if (k[0] !== "@" && used.has(name)) { const me = PEOPLE[name] || {}, pool = (ALT[name] || []).concat((me.adult ? ADULTS : KIDS).filter((a) => !!PEOPLE[a].girl === !!me.girl)); name = pool.find((a) => !used.has(a)) || name; }
             used.add(name);
             html += personHtml(name, who[1], n(1, 50), n(2, 80), n(3, 20), flags);
             break;
