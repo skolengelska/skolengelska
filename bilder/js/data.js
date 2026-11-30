@@ -5,7 +5,7 @@
               flaggor: c = y är mitten, f = spegelvänd, g = spöke (där något var förut), o = gammal (grå), r30 = vrid 30°
      Personer: ansikts-emoji (👧 👦 👨 👩 …) och 🧍-emoji ritas om som egna figurer (se PEOPLE i app.js).
               "@sam 40 90 56 full" = figuren Sam, hel kropp med fötterna på y (utan full: halvbild).
-              Barnen: leo, amira, yuki, sam, ella, kenji, zara, theo, ana, noah.
+              Barnen: ella, sam, ana, leo, kenji, yuki, theo, zara, noah (tuschteckningar).
               Flaggor: R:x,y / L:x,y = handen till punkten, P:x,y = peka mot punkten, cap = keps på huvudet,
               capg = spökkeps, f = spegelvänd.
      Former:  #floor            golv med horisont
@@ -45,7 +45,7 @@ const PARTS = [
           { t: "He is Sam.", p: "#floor 80;@woman 13 88 56 full;@ella 42 88 50 full P:68,44;@sam 84 84 40 full f;#label 84 95 Sam;#bubble 40 14 He_is_Sam." },
           { t: "She is Ella.", p: "#floor 80;@man 13 88 58 full;@sam 42 88 50 full P:68,44;@ella 84 84 40 full f;#label 84 95 Ella;#bubble 40 14 She_is_Ella." },
           { t: "It is a ball.", p: "#floor 80;@sam 30 88 54 full P:58,72;⚽ 72 90 14;#bubble 42 14 It_is_a_ball." },
-          { t: "They are Ella and Sam.", p: "#floor 80;@woman 20 88 56 full P:46,44;@ella 64 86 44 full f;@sam 84 86 44 full f;#label 64 95 Ella;#label 84 95 Sam;#bubble 34 12 They_are_Ella_and_Sam." }
+          { t: "They are Ella and Sam.", p: "#floor 80;@woman 20 88 56 full P:46,44;@ella 64 86 44 full f;@sam 84 86 44 full f;#label 64 95 Ella;#label 84 95 Sam;#bubble 40 9 They_are_Ella_and_Sam." }
         ]
       },
       {
@@ -471,7 +471,7 @@ const PARTS = [
           { t: "She keeps a shop. She is a shopkeeper.", p: "🏪 30 80 34;👩‍💼 72 84 30" },
           { t: "He is a cook. He is making food.", p: "🧑‍🍳 32 86 34;🍲 74 80 22" },
           { t: "She is a doctor. She works in a hospital.", p: "👩‍⚕️ 30 86 32;🏥 72 82 32" },
-          { t: "He is a teacher. He works at a school.", p: "🧑‍🏫 30 86 32;🏫 72 82 32" },
+          { t: "He is a teacher. He works at a school.", p: "@man3 30 86 32;🏫 72 82 32" },
           { t: "She keeps her money in a bank.", p: "👩 22 84 28;💷 46 50 12;#arrow 40 40 60 40;🏦 76 82 32" },
           { t: "What work will you do?", p: "👧 30 86 34;#bubble 66 34 ?;👩‍⚕️ 62 70 12;🧑‍🍳 76 70 12;🧑‍🌾 90 70 12" }
         ]
