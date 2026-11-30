@@ -472,7 +472,6 @@
         <h1>Picture Steps</h1>
         <p>Engelska genom bilder, steg för steg. Titta på bilden, lyssna på meningen och säg den själv. Varje lektion bygger på den förra.</p>
       </section>
-      <figure class="hero-pic"><img src="elever.webp" width="1200" height="396" alt="" decoding="async"><figcaption><a href="https://www.magnific.com/" rel="noopener" target="_blank">Designed by Freepik</a></figcaption></figure>
       ${ll ? `<a class="continue" href="#/lektion/${ll.id}/${Math.min(last.i || 0, ll.frames.length - 1) + 1}"><span class="c-emoji" aria-hidden="true">${ll.icon}</span><span class="c-txt"><small>Fortsätt där du var</small><strong lang="en">${esc(ll.title)}</strong><span>${esc(ll.part.title)} · lektion ${ll.num}</span></span><span class="c-go" aria-hidden="true">›</span></a>` : ""}
       <div class="parts">${PARTS.map(card).join("")}</div>
       <h2 class="section-title">Fler engelskappar</h2>
