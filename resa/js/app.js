@@ -265,6 +265,7 @@
         <a class="theme-row" href="#/grammatik"><span class="t-emoji" aria-hidden="true">🧩</span><span class="t-txt"><strong>Grammatik</strong><span class="t-en">Korta regler och övningar</span></span><span class="chev" aria-hidden="true">›</span></a>
         <a class="theme-row" href="#/trana"><span class="t-emoji" aria-hidden="true">✏️</span><span class="t-txt"><strong>Träna</strong><span class="t-en">Matcha, välj, bygg och skriv</span></span><span class="chev" aria-hidden="true">›</span></a>
         <a class="theme-row" href="../glosor/"><span class="t-emoji" aria-hidden="true">🃏</span><span class="t-txt"><strong>Word Bank</strong><span class="t-en">Glosor och uttryck: musik, tv, sport, jobb, samhälle och mer</span></span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="theme-row" href="../bilder/"><span class="t-emoji" aria-hidden="true">🖼️</span><span class="t-txt"><strong>Picture Steps</strong><span class="t-en">Engelska genom bilder, steg för steg</span></span><span class="chev" aria-hidden="true">›</span></a>
       </div>
       <details class="howto">
         <summary>Så fungerar det</summary>
