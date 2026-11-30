@@ -549,7 +549,9 @@ a.tab { text-decoration: none; }
 .stage .lbl {
   position: absolute; transform: translate(-50%, -50%); font-size: 3.8cqw; font-weight: 750; color: #6b3010;
   font-family: var(--font-round); white-space: nowrap;
+  background: rgba(255, 253, 248, .88); padding: 0 1.2cqw; border-radius: 1.2cqw; z-index: 2;
 }
+.stage .bub { z-index: 3; }
 .stage .sign {
   position: absolute; transform: translate(-50%, -50%); background: #4a2614; color: #ffe7b0; font-weight: 800;
   letter-spacing: .12em; font-size: 3.2cqw; padding: .8cqw 2.6cqw; border-radius: 1.2cqw; font-family: var(--font-round);
