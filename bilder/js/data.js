@@ -3,6 +3,10 @@
    En bild beskrivs med en kort scenrad: delar åtskilda med ";".
      Emoji:   "🧢 50 80 12 f"  = tecken, x (mitt, % av bredd), y (underkant, % av höjd), storlek (% av bredd)
               flaggor: c = y är mitten, f = spegelvänd, g = spöke (där något var förut), o = gammal (grå), r30 = vrid 30°
+     Personer: ansikts-emoji (👧 👦 👨 👩 …) och 🧍-emoji ritas om som egna figurer (se PEOPLE i app.js).
+              "@sam 40 90 56 full" = figuren Sam, hel kropp med fötterna på y (utan full: halvbild).
+              Flaggor: R:x,y / L:x,y = handen till punkten, P:x,y = peka mot punkten, cap = keps på huvudet,
+              capg = spökkeps, f = spegelvänd.
      Former:  #floor            golv med horisont
               #table x y b      bord: x mitt, y bordsskiva, b bredd
               #shelf x y b      hylla
@@ -33,28 +37,28 @@ const PARTS = [
         id: "i-you", title: "I and you", sv: "Jag och du", icon: "🙋",
         words: [["I", "jag"], ["you", "du"], ["he", "han"], ["she", "hon"], ["it", "den, det"], ["they", "de"], ["a ball", "en boll"]],
         frames: [
-          { t: "I", p: "👧 35 82 30;👈 60 62 12 c;#bubble 52 30 I" },
-          { t: "you", p: "👧 25 82 26;👉 47 62 11 c;👦 74 82 26;#bubble 46 26 you" },
-          { t: "I am Ella.", p: "👧 35 82 30;👈 60 62 12 c;#label 35 92 Ella;#bubble 54 28 I_am_Ella." },
-          { t: "You are Sam.", p: "👧 25 82 26;👉 47 62 11 c;👦 74 82 26;#label 74 92 Sam;#bubble 44 26 You_are_Sam." },
-          { t: "He is Sam.", p: "👩 13 82 22;👧 40 82 22;👉 58 62 9 c;👦 84 78 18;#label 84 90 Sam;#bubble 40 28 He_is_Sam." },
-          { t: "She is Ella.", p: "👨 13 82 22;👦 40 82 22;👉 58 62 9 c;👧 84 78 18;#label 84 90 Ella;#bubble 40 28 She_is_Ella." },
-          { t: "It is a ball.", p: "👦 26 82 26;👉 50 64 11 c;⚽ 74 84 16;#bubble 34 28 It_is_a_ball." },
-          { t: "They are Ella and Sam.", p: "👩 18 82 24;👉 40 62 10 c;👧 64 80 18;👦 85 80 18;#bubble 30 24 They_are_Ella_and_Sam." }
+          { t: "I", p: "#floor 80;@ella 40 88 56 full R:42,40;#bubble 58 18 I;#label 40 95 Ella" },
+          { t: "you", p: "#floor 80;@ella 26 88 52 full P:52,40;@sam 74 88 52 full f;#bubble 40 16 you" },
+          { t: "I am Ella.", p: "#floor 80;@ella 40 88 56 full R:42,40;#bubble 60 18 I_am_Ella.;#label 40 95 Ella" },
+          { t: "You are Sam.", p: "#floor 80;@ella 26 88 52 full P:52,40;@sam 74 88 52 full f;#label 74 95 Sam;#bubble 42 14 You_are_Sam." },
+          { t: "He is Sam.", p: "#floor 80;@woman 13 88 56 full;@ella 42 88 50 full P:68,44;@sam 84 84 40 full f;#label 84 95 Sam;#bubble 40 14 He_is_Sam." },
+          { t: "She is Ella.", p: "#floor 80;@man 13 88 58 full;@sam 42 88 50 full P:68,44;@ella 84 84 40 full f;#label 84 95 Ella;#bubble 40 14 She_is_Ella." },
+          { t: "It is a ball.", p: "#floor 80;@sam 30 88 54 full P:58,72;⚽ 72 90 14;#bubble 42 14 It_is_a_ball." },
+          { t: "They are Ella and Sam.", p: "#floor 80;@woman 20 88 56 full P:46,44;@ella 64 86 44 full f;@sam 84 86 44 full f;#label 64 95 Ella;#label 84 95 Sam;#bubble 34 12 They_are_Ella_and_Sam." }
         ]
       },
       {
         id: "here-there", title: "Here and there", sv: "Här och där", icon: "📍",
         words: [["here", "här"], ["there", "där"], ["I am", "jag är"], ["you are", "du är"], ["we", "vi"], ["a book", "en bok"], ["a bag", "en väska"]],
         frames: [
-          { t: "I am here.", p: "#floor;🧍‍♀️ 30 95 34;👇 52 66 10 c;#bubble 44 30 I_am_here." },
-          { t: "You are there.", p: "#floor;🧍‍♀️ 22 95 34;👉 42 52 9 c;🧍‍♂️ 76 68 14;#bubble 50 28 You_are_there." },
-          { t: "He is here.", p: "#floor;🧍‍♂️ 34 95 34;👇 56 66 10 c" },
-          { t: "She is there.", p: "#floor;🧍‍♂️ 22 95 34;👉 42 52 9 c;🧍‍♀️ 78 68 14" },
-          { t: "It is here.", p: "#floor;🧍‍♀️ 26 95 34;⚽ 52 94 13;👇 52 64 9 c" },
-          { t: "It is there.", p: "#floor;🧍‍♀️ 22 95 34;👉 42 52 9 c;⚽ 78 68 6" },
-          { t: "We are here.", p: "#floor;🧍‍♀️ 30 95 32;🧍‍♂️ 52 95 32;👇 72 66 10 c;#bubble 54 30 We_are_here." },
-          { t: "They are there.", p: "#floor;🧍‍♀️ 20 95 32;👉 40 52 9 c;🧍‍♀️ 70 68 13;🧍‍♂️ 82 68 13" },
+          { t: "I am here.", p: "#floor;@ella 34 92 50 full P:50,88;#bubble 50 14 I_am_here." },
+          { t: "You are there.", p: "#floor;@ella 24 92 50 full P:50,44;@sam 76 68 20 full f;#bubble 40 14 You_are_there." },
+          { t: "He is here.", p: "#floor;@sam 40 92 50 full P:56,88" },
+          { t: "She is there.", p: "#floor;@sam 22 92 50 full P:48,44;@ella 78 68 20 full f" },
+          { t: "It is here.", p: "#floor;@ella 28 92 50 full P:46,84;⚽ 52 94 13" },
+          { t: "It is there.", p: "#floor;@ella 22 92 50 full P:48,46;⚽ 78 68 6" },
+          { t: "We are here.", p: "#floor;@ella 32 92 48 full;@sam 52 92 48 full P:68,88;#bubble 64 14 We_are_here." },
+          { t: "They are there.", p: "#floor;@ella 20 92 48 full P:46,44;@ana 70 68 19 full f;@leo 82 68 19 full f" },
           { t: "The book is here. The bag is there.", p: "#floor;📘 30 92 16;👇 30 58 9 c;🎒 76 68 9" }
         ]
       },
@@ -90,13 +94,13 @@ const PARTS = [
         id: "my-your", title: "My, your, his, her", sv: "Min, din, hans, hennes", icon: "🧢",
         words: [["my", "min, mitt, mina"], ["your", "din, ditt, dina"], ["his", "hans"], ["her", "hennes"], ["a hand", "en hand"], ["a cap", "en keps"], ["a head", "ett huvud"], ["a table", "ett bord"]],
         frames: [
-          { t: "This is my hand.", p: "👧 30 82 30;✋ 62 62 18 c;#bubble 68 26 This_is_my_hand." },
-          { t: "This is my cap.", p: "👦 30 82 30;✋ 62 72 16 c;🧢 62 62 13;#bubble 68 24 This_is_my_cap." },
-          { t: "That is your cap.", p: "👧 22 82 24;👉 44 62 10 c;👦 72 82 24;🧢 72 52 15 f;#bubble 40 26 That_is_your_cap." },
-          { t: "His cap is on his head.", p: "👦 50 88 34;🧢 50 47 22 f" },
-          { t: "Her cap is in her hand.", p: "👧 40 88 34;✋ 74 66 18 c;🧢 74 58 13" },
-          { t: "My bag is on the table.", p: "#floor 74;#table 62 66 40;🎒 62 66 16;👧 16 88 22;#bubble 30 26 My_bag_is_on_the_table." },
-          { t: "Your book is in my bag.", p: "📘 56 60 12 r-12;🎒 60 86 26;👦 18 88 22;#bubble 32 24 Your_book_is_in_my_bag." }
+          { t: "This is my hand.", p: "#floor 80;@ella 40 90 56 full R:56,30;#ring 56 30 5;#bubble 68 16 This_is_my_hand." },
+          { t: "This is my cap.", p: "#floor 80;@sam 40 90 56 full R:56,50;🧢 57 51 11;#bubble 66 16 This_is_my_cap." },
+          { t: "That is your cap.", p: "#floor 80;@ella 24 90 52 full P:52,26;@sam 72 90 52 full f cap;#bubble 34 12 That_is_your_cap." },
+          { t: "His cap is on his head.", p: "#floor 80;@sam 50 92 56 full cap;#ring 50 15 8" },
+          { t: "Her cap is in her hand.", p: "#floor 80;@ella 46 92 56 full R:62,52;🧢 63 53 11" },
+          { t: "My bag is on the table.", p: "#floor 80;#table 64 64 40;🎒 64 64 16;@ella 18 92 52 full P:44,58;#bubble 30 12 My_bag_is_on_the_table." },
+          { t: "Your book is in my bag.", p: "#floor 80;@sam 22 92 52 full P:44,66;📘 60 62 12 r-12;🎒 64 90 26;#bubble 34 12 Your_book_is_in_my_bag." }
         ]
       },
       {
@@ -117,39 +121,39 @@ const PARTS = [
         words: [["put", "lägga, sätta, ställa"], ["will", "ska, kommer att"], ["is putting", "lägger (just nu)"], ["was", "var"], ["now", "nu"]],
         frames: [
           { t: "The book is on the table.", p: "#floor 76;#table 38 58 40;📘 38 58 14;🎒 82 92 20" },
-          { t: "She will put the book in her bag.", p: "#tag later;#floor 76;🧍‍♀️ 10 94 26;#table 40 58 36;📘 38 58 14;🎒 82 92 20;#arrow 42 40 80 56 d" },
-          { t: "She is putting the book in her bag.", p: "#tag now;#floor 76;#table 38 58 40;🧍‍♀️ 62 94 26;🎒 82 92 20;✋ 74 38 13 c;📘 74 36 12 r20;#arrow 42 44 66 34" },
-          { t: "She put the book in her bag.", p: "#tag before;#floor 76;🧍‍♀️ 10 94 26;#table 40 58 36;📘 38 58 14 g;📘 80 70 11 r-10;🎒 82 92 20" },
-          { t: "It was on the table.", p: "#tag before;#floor 76;🧍‍♀️ 10 94 26;#table 40 58 36;📘 38 58 14 g;#ring 38 48 12;📘 80 70 11 r-10;🎒 82 92 20" },
-          { t: "It is in her bag now.", p: "#tag now;#floor 76;🧍‍♀️ 10 94 26;#table 40 58 36;📘 80 70 11 r-10;🎒 82 92 20;#ring 82 76 15" }
+          { t: "She will put the book in her bag.", p: "#tag later;#floor 76;🧍‍♀️ 12 94 38;#table 40 58 36;📘 38 58 14;🎒 82 92 20;#arrow 42 40 80 56 d" },
+          { t: "She is putting the book in her bag.", p: "#tag now;#floor 76;#table 38 58 40;🧍‍♀️ 62 94 38 R:74,40;🎒 82 92 20;📘 75 42 12 r20;#arrow 42 44 66 34" },
+          { t: "She put the book in her bag.", p: "#tag before;#floor 76;🧍‍♀️ 12 94 38;#table 40 58 36;📘 38 58 14 g;📘 80 70 11 r-10;🎒 82 92 20" },
+          { t: "It was on the table.", p: "#tag before;#floor 76;🧍‍♀️ 12 94 38;#table 40 58 36;📘 38 58 14 g;#ring 38 48 12;📘 80 70 11 r-10;🎒 82 92 20" },
+          { t: "It is in her bag now.", p: "#tag now;#floor 76;🧍‍♀️ 12 94 38;#table 40 58 36;📘 80 70 11 r-10;🎒 82 92 20;#ring 82 76 15" }
         ]
       },
       {
         id: "take-off", title: "Take off, put on", sv: "Ta av, sätta på", icon: "🎩",
         words: [["take off", "ta av"], ["took", "tog"], ["put on", "sätta på"], ["again", "igen"], ["is taking", "tar (just nu)"]],
         frames: [
-          { t: "His cap is on his head.", p: "👨 40 92 34;🧢 40 49 22 f" },
-          { t: "He will take his cap off.", p: "#tag later;👨 40 92 34;🧢 40 49 22 f;#arrow 52 30 76 52 d;✋ 80 66 16 c" },
-          { t: "He is taking his cap off.", p: "#tag now;👨 40 92 34;🧢 64 34 18 r-20;✋ 68 40 14 c;#arrow 46 26 60 24" },
-          { t: "He took his cap off.", p: "#tag before;👨 40 92 34;🧢 40 49 22 g;✋ 80 66 16 c;🧢 80 60 13" },
-          { t: "It was on his head.", p: "#tag before;👨 40 92 34;🧢 40 49 22 g;#ring 40 37 13;✋ 80 66 16 c;🧢 80 60 13" },
-          { t: "It is in his hand now.", p: "#tag now;👨 40 92 34;✋ 80 66 16 c;🧢 80 60 13;#ring 80 60 13" },
-          { t: "He will put it on again.", p: "#tag later;👨 40 92 34;✋ 80 66 16 c;🧢 80 60 13;#arrow 76 44 50 24 d" },
-          { t: "He put it on.", p: "#tag before;👨 40 92 34;🧢 40 49 22 f" }
+          { t: "His cap is on his head.", p: "#floor 80;@man 44 92 54 full cap" },
+          { t: "He will take his cap off.", p: "#tag later;#floor 80;@man 44 92 54 full cap;#arrow 52 14 72 40 d;#label 76 50 ?" },
+          { t: "He is taking his cap off.", p: "#tag now;#floor 80;@man 44 92 54 full R:56,8;🧢 58 12 11 r-15" },
+          { t: "He took his cap off.", p: "#tag before;#floor 80;@man 44 92 54 full capg R:60,50;🧢 61 51 11" },
+          { t: "It was on his head.", p: "#tag before;#floor 80;@man 44 92 54 full capg R:60,50;🧢 61 51 11;#ring 44 12 9" },
+          { t: "It is in his hand now.", p: "#tag now;#floor 80;@man 44 92 54 full R:60,50;🧢 61 51 11;#ring 61 45 8" },
+          { t: "He will put it on again.", p: "#tag later;#floor 80;@man 44 92 54 full R:60,50;🧢 61 51 11;#arrow 62 34 50 10 d" },
+          { t: "He put it on.", p: "#tag before;#floor 80;@man 44 92 54 full cap" }
         ]
       },
       {
         id: "give", title: "Give and 's", sv: "Ge och genitiv-s", icon: "🤲",
         words: [["give", "ge"], ["gave", "gav"], ["is giving", "ger (just nu)"], ["him", "honom"], ["her", "henne"], ["Sam's cap", "Sams keps"], ["not", "inte"]],
         frames: [
-          { t: "This is Sam's cap.", p: "👦 30 88 30;🧢 30 47 19 f;#label 30 96 Sam;#ring 30 38 12" },
-          { t: "This is Ella's bag.", p: "👧 30 88 30;🎒 70 88 24;#label 30 96 Ella" },
-          { t: "Sam is giving his cap to Ella.", p: "#tag now;👦 18 88 26;👧 82 88 26;✋ 44 60 12 c;🧢 50 52 12;#arrow 36 40 64 40;#label 18 96 Sam;#label 82 96 Ella" },
-          { t: "He gave it to her.", p: "#tag before;👦 18 88 26;👧 82 88 26;✋ 60 64 13 c;🧢 60 56 12;#label 18 96 Sam;#label 82 96 Ella" },
-          { t: "It is in Ella's hand now.", p: "#tag now;👦 18 88 26;👧 82 88 26;✋ 60 64 13 c;🧢 60 56 12;#ring 60 54 12;#label 18 96 Sam;#label 82 96 Ella" },
-          { t: "She will give it to him.", p: "#tag later;👦 18 88 26;👧 82 88 26;✋ 60 64 13 c;🧢 60 56 12;#arrow 56 38 30 38 d;#label 18 96 Sam;#label 82 96 Ella" },
-          { t: "She gave it to him.", p: "#tag before;👦 18 88 26;🧢 18 50 17 f;👧 82 88 26;#label 18 96 Sam;#label 82 96 Ella" },
-          { t: "It is not Ella's cap. It is Sam's cap.", p: "👦 30 88 30;🧢 30 47 19 f;👧 76 88 24;#label 30 96 Sam;#label 76 96 Ella" }
+          { t: "This is Sam's cap.", p: "#floor 80;@sam 40 90 56 full cap;#ring 40 12 9;#label 40 96 Sam" },
+          { t: "This is Ella's bag.", p: "#floor 80;@ella 40 90 56 full R:56,58;🎒 58 74 16;#label 40 96 Ella" },
+          { t: "Sam is giving his cap to Ella.", p: "#tag now;#floor 80;@sam 22 90 54 full R:44,48;🧢 46 49 10;@ella 78 90 54 full f;#arrow 30 26 66 26;#label 22 96 Sam;#label 78 96 Ella" },
+          { t: "He gave it to her.", p: "#tag before;#floor 80;@sam 22 90 54 full;@ella 78 90 54 full f R:62,48;🧢 61 49 10;#label 22 96 Sam;#label 78 96 Ella" },
+          { t: "It is in Ella's hand now.", p: "#tag now;#floor 80;@sam 22 90 54 full;@ella 78 90 54 full f R:62,48;🧢 61 49 10;#ring 61 43 8;#label 22 96 Sam;#label 78 96 Ella" },
+          { t: "She will give it to him.", p: "#tag later;#floor 80;@sam 22 90 54 full;@ella 78 90 54 full f R:62,48;🧢 61 49 10;#arrow 58 26 30 26 d;#label 22 96 Sam;#label 78 96 Ella" },
+          { t: "She gave it to him.", p: "#tag before;#floor 80;@sam 22 90 54 full R:38,48;🧢 39 49 10;@ella 78 90 54 full f;#label 22 96 Sam;#label 78 96 Ella" },
+          { t: "It is not Ella's cap. It is Sam's cap.", p: "#floor 80;@sam 30 90 56 full cap;@ella 72 90 50 full f;#label 30 96 Sam;#label 72 96 Ella" }
         ]
       },
       {
@@ -236,10 +240,10 @@ const PARTS = [
         words: [["up", "upp"], ["down", "ner"], ["before", "före"], ["after", "efter"], ["a tree", "ett träd"], ["an apple", "ett äpple"], ["a branch", "en gren"], ["a basket", "en korg"], ["then", "sedan"]],
         frames: [
           { t: "This is a tree. An apple is on a branch.", p: "#floor 84;🌳 34 92 60;🍎 46 34 8;#ring 46 29 7" },
-          { t: "She will take the apple.", p: "#tag later;#floor 84;🌳 34 92 60;🍎 46 34 8;🧍‍♀️ 70 94 28;🧺 86 94 12" },
-          { t: "She put her hand up.", p: "#tag before;#floor 84;🌳 34 92 60;🍎 46 34 8;🧍‍♀️ 66 94 28;✋ 54 34 9 c;🧺 86 94 12;" },
-          { t: "She took the apple. It is in her hand.", p: "#tag before;#floor 84;🌳 34 92 60;🍎 46 34 8 g;🧍‍♀️ 66 94 28;✋ 58 52 10 c;🍎 58 48 7;🧺 86 94 12" },
-          { t: "She is putting it in her basket.", p: "#tag now;#floor 84;🌳 34 92 60;🧍‍♀️ 66 94 28;🍎 86 76 7;🧺 86 94 12;#arrow 66 50 84 70" },
+          { t: "She will take the apple.", p: "#tag later;#floor 84;🌳 34 92 60;🍎 46 34 8;🧍‍♀️ 72 94 36;🧺 86 94 12" },
+          { t: "She put her hand up.", p: "#tag before;#floor 84;🌳 34 92 60;🍎 46 34 8;🧍‍♀️ 68 94 36 R:50,38;🧺 86 94 12;" },
+          { t: "She took the apple. It is in her hand.", p: "#tag before;#floor 84;🌳 34 92 60;🍎 46 34 8 g;🧍‍♀️ 68 94 36 R:58,56;🍎 58 57 7;🧺 86 94 12" },
+          { t: "She is putting it in her basket.", p: "#tag now;#floor 84;🌳 34 92 60;🧍‍♀️ 68 94 36;🍎 86 76 7;🧺 86 94 12;#arrow 66 50 84 70" },
           { t: "The apple was up in the tree. Now it is down in the basket.", p: "#floor 84;🌳 34 92 60;🍎 46 34 8 g;🍎 86 84 6;🧺 86 94 12;#arrow 48 38 82 78 d" },
           { t: "She took the apple before she put it in the basket.", p: "#label 25 18 1;#label 75 18 2;🍎 25 56 12;✋ 25 72 16 c;#arrow 40 60 60 60;🍎 75 64 8;🧺 75 80 20" },
           { t: "After she took the apple, she put it in the basket.", p: "#label 25 18 1;#label 75 18 2;🍎 25 56 12;✋ 25 72 16 c;#arrow 40 60 60 60;🍎 75 64 8;🧺 75 80 20" }
@@ -255,7 +259,7 @@ const PARTS = [
           { t: "She is putting the plates on the table.", p: "#tag now;#floor 80;#table 62 62 50;🍽️ 74 62 13;👩 14 86 24;🍽️ 36 50 13;#arrow 40 34 66 50" },
           { t: "This is a glass of milk.", p: "🥛 50 84 34" },
           { t: "This is soup. She made it from potatoes and milk.", p: "🥔 16 66 16;🥛 38 66 16;#arrow 50 54 64 54;🍲 82 72 26" },
-          { t: "Ella and Sam are at the table. They have spoons in their hands.", p: "#floor 80;#table 50 62 46;🍲 40 62 10;🍲 60 62 10;👧 14 74 22;🥄 26 50 9 r20;👦 86 74 22;🥄 74 50 9 r-20 f" }
+          { t: "Ella and Sam are at the table. They have spoons in their hands.", p: "#floor 80;#table 50 62 46;🍲 40 62 10;🍲 60 62 10;@ella 15 94 46 full R:28,56;🥄 29 58 9 r20;@sam 85 94 46 full f R:72,56;🥄 71 58 9 r-20 f" }
         ]
       },
       {
@@ -275,15 +279,15 @@ const PARTS = [
         id: "story-cap", title: "Story: Where is my cap?", sv: "Berättelse: Var är min keps?", icon: "📖",
         words: [["came", "kom"], ["went", "gick"], ["into", "in i"], ["the room", "rummet"], ["took", "tog"], ["has", "har"], ["Where is my cap?", "Var är min keps?"]],
         frames: [
-          { t: "This is Sam. He has a cap.", p: "👦 50 88 36;🧢 50 40 23 f;#label 50 96 Sam" },
-          { t: "Sam put his cap on the chair.", p: STORY_ROOM + ";🧢 30 68 11;👦 82 66 18;#tag before" },
+          { t: "This is Sam. He has a cap.", p: "#floor 80;@sam 50 90 56 full cap;#label 50 96 Sam" },
+          { t: "Sam put his cap on the chair.", p: STORY_ROOM + ";🧢 30 68 11;@sam 84 92 46 full f;#tag before" },
           { t: "Then he went out of the room.", p: STORY_ROOM + ";🧢 30 68 11;#tag before" },
           { t: "The dog came into the room.", p: "#floor 70;#door 10 22 13 56 open;#table 64 72 30;🪑 34 90 18;🧢 34 68 11;🐕 20 94 16 f;#tag before" },
           { t: "The dog took the cap.", p: "#floor 70;#door 10 22 13 56 open;#table 64 72 30;🪑 30 90 18;🐕 40 92 20 f;🧢 50 74 8;#tag before" },
           { t: "Then it went under the table.", p: "#floor 70;#door 10 22 13 56 open;#table 64 50 40;🪑 30 90 18;🐕 64 92 20 f;🧢 72 76 7;#tag before" },
-          { t: "Sam came back. “Where is my cap? It is not on the chair.”", p: "#floor 70;#door 10 22 13 56 open;#table 64 50 40;🪑 30 90 18;🐕 64 92 20 f;🧢 72 76 7;👦 24 66 20;#bubble 46 24 Where_is_my_cap?" },
-          { t: "Ella said, “It is under the table. The dog has it!”", p: "#floor 70;#table 50 50 40;🐕 50 92 20 f;🧢 58 76 7;#ring 54 82 12;👧 12 66 18;👦 88 66 18;#bubble 30 22 The_dog_has_it!" },
-          { t: "Sam took his cap from the dog. Now it is on his head again.", p: "👦 36 88 34;🧢 36 44 22 f;🐕 78 88 24 f" }
+          { t: "Sam came back. “Where is my cap? It is not on the chair.”", p: "#floor 70;#door 10 22 13 56 open;#table 64 50 40;🪑 30 90 18;🐕 64 92 20 f;🧢 72 76 7;@sam 26 94 46 full;#bubble 44 14 Where_is_my_cap?" },
+          { t: "Ella said, “It is under the table. The dog has it!”", p: "#floor 70;#table 50 50 40;🐕 50 92 20 f;🧢 58 76 7;#ring 54 82 12;@ella 13 94 44 full P:34,80;@sam 88 94 44 full f;#bubble 30 12 The_dog_has_it!" },
+          { t: "Sam took his cap from the dog. Now it is on his head again.", p: "#floor 80;@sam 36 90 56 full cap;🐕 76 90 24 f" }
         ]
       }
     ]
@@ -481,11 +485,11 @@ const PARTS = [
         id: "who", title: "Who are you?", sv: "Vem är du?", icon: "🙂",
         words: [["a name", "ett namn"], ["come from", "komma från"], ["born", "född"], ["old", "gammal"], ["a brother", "en bror"], ["a sister", "en syster"], ["a student", "en elev, en student"], ["age", "ålder"]],
         frames: [
-          { t: "What is your name? My name is Ana.", p: "👩 18 84 26;#bubble 34 30 What_is_your_name?;👧 80 84 26;#label 80 92 Ana" },
-          { t: "Where do you come from? I come from Brazil.", p: "👧 30 86 34;🇧🇷 74 70 22;#label 30 94 Ana" },
+          { t: "What is your name? My name is Ana.", p: "👩 18 84 26;#bubble 34 30 What_is_your_name?;@ana 80 84 26 ;#label 80 92 Ana" },
+          { t: "Where do you come from? I come from Brazil.", p: "@ana 30 86 34 ;🇧🇷 74 70 22;#label 30 94 Ana" },
           { t: "When were you born? I was born in 2012.", p: "👶 28 82 30;#card 72 50 8 2012" },
-          { t: "How old are you? I am fourteen.", p: "👧 30 86 34;#card 72 50 9 14;🎂 72 90 14" },
-          { t: "Have you got any brothers or sisters? Yes, I have one brother.", p: "👧 30 82 28;👦 66 82 28;#label 66 92 brother" },
+          { t: "How old are you? I am fourteen.", p: "@ana 30 86 34 ;#card 72 50 9 14;🎂 72 90 14" },
+          { t: "Have you got any brothers or sisters? Yes, I have one brother.", p: "@ana 30 82 28 ;@theo 66 82 28 ;#label 66 92 brother" },
           { t: "What do you do? I am a student.", p: "🧑‍🎓 30 86 34;🎒 70 84 20;📚 86 84 14" }
         ]
       },
@@ -494,7 +498,7 @@ const PARTS = [
         words: [["a country", "ett land"], ["a language", "ett språk"], ["speak", "tala"], ["Swedish", "svenska; svensk"], ["English", "engelska; engelsk"], ["Japanese", "japanska; japansk"], ["Europe", "Europa"], ["Asia", "Asien"]],
         frames: [
           { t: "This is Sweden. People in Sweden speak Swedish.", p: "🇸🇪 50 80 40" },
-          { t: "This girl lives in Japan. She is Japanese.", p: "👧 30 86 32;🇯🇵 72 74 24" },
+          { t: "This girl lives in Japan. She is Japanese.", p: "@yuki 30 86 32 ;🇯🇵 72 74 24" },
           { t: "This boy lives in India. He is Indian.", p: "👦🏽 30 86 32;🇮🇳 72 74 24" },
           { t: "English is spoken in many countries.", p: "🇬🇧 14 66 16;🇺🇸 32 66 16;🇨🇦 50 66 16;🇦🇺 68 66 16;🇮🇪 86 66 16" },
           { t: "Japan, India and China are in Asia.", p: "🌏 50 70 30;🇯🇵 16 90 12;🇮🇳 84 90 12;🇨🇳 50 96 12" },
