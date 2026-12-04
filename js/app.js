@@ -163,6 +163,22 @@
     if (sv && document.body.classList.contains("hide-sv")) sv.classList.toggle("revealed");
   });
 
+  /* Utseende: automatiskt (följer enheten), ljust eller mörkt */
+  const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')];
+  const applyTheme = (th) => {
+    if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+    else delete document.documentElement.dataset.theme;
+    themeMetas.forEach((m) => {
+      if (!m.dataset.media) m.dataset.media = m.getAttribute("media") || "";
+      const isDark = m.dataset.media.includes("dark");
+      if (th === "auto") m.setAttribute("media", m.dataset.media);
+      else m.setAttribute("media", (th === "dark") === isDark ? "all" : "not all");
+    });
+    document.querySelectorAll("[data-theme-pick]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themePick === th)));
+  };
+  applyTheme(store.get("theme", "auto"));
+  document.querySelectorAll("[data-theme-pick]").forEach((b) => b.addEventListener("click", () => { store.set("theme", b.dataset.themePick); applyTheme(b.dataset.themePick); }));
+
   /* Inställningsarket */
   const settingsBtn = $("#settings-btn"), sheet = $("#settings"), backdrop = $("#settings-backdrop");
   const openSettings = (open) => {

@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#f3f7f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
+  <script>try { var th = JSON.parse(localStorage.getItem("schooltalk.theme")); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th; } catch (e) {}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -57,6 +58,14 @@
         <span><strong>Svensk översättning</strong><small>Stäng av för att utmana dig. Tryck på en suddig rad för att se just den.</small></span>
         <span class="switch"><input type="checkbox" id="opt-sv" checked><span class="slider"></span></span>
       </label>
+      <div class="setting setting-theme">
+        <span><strong>Utseende</strong><small>Automatiskt följer enhetens ljusa eller mörka läge.</small></span>
+        <div class="theme-pick" role="group" aria-label="Utseende">
+          <button type="button" data-theme-pick="auto">Automatiskt</button>
+          <button type="button" data-theme-pick="light">Ljust</button>
+          <button type="button" data-theme-pick="dark">Mörkt</button>
+        </div>
+      </div>
       <div class="setting setting-voice">
         <label for="voice-select"><strong>Röst</strong><small>Välj en brittisk röst.</small></label>
         <div class="voice-row">
@@ -68,14 +77,14 @@
     </div>
   </section>
 
+  <main id="app" class="wrap" tabindex="-1"></main>
+
   <div class="wrap ios-tip-wrap" id="ios-tip" hidden>
     <div class="banner ios-tip">
       <span><strong>Hör du ingen uppläsning?</strong> Stäng av ljudlöst läge (knappen på sidan av iPhone, eller klockan i Kontrollcenter) och höj volymen.</span>
       <button class="btn small" id="ios-tip-ok" type="button">OK</button>
     </div>
   </div>
-
-  <main id="app" class="wrap" tabindex="-1"></main>
 
   <footer class="site-footer">
     <div class="wrap">School Talk · Engelska för klassrummet, mattelektionen och lärarrummet. Uppläsningen sker med webbläsarens egna röster.</div>
